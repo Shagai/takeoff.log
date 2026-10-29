@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { topics, type TopicKey } from '../../data/topics';
+import { getPublishedPosts } from '../../lib/content';
+import { withBase } from '../../lib/paths';
+const posts = await getPublishedPosts();
+const topicKeys = Object.keys(topics) as TopicKey[];
+---
+<BaseLayout title="Topics" description="Explore notes on AI, systems, physics, and the technological future.">
+  <div class="page-content">
+    <header class="page-header"><p class="command-cue"><span class="prompt" aria-hidden="true">$</span> ls topics/</p><h1>Lines of inquiry</h1><p class="page-description">Different starting points. Connected questions.<br />Browse the log by subject.</p></header>
+    <div class="topics-list">
+      {topicKeys.map((tag) => {
+        const count = posts.filter((post) => post.data.tags.includes(tag)).length;
+        return <a class="topic-row" href={withBase(`/topics/${tag}/`)}><div class="topic-title"><h2><span class="folder" aria-hidden="true">/</span>{topics[tag].name}</h2><span class="topic-count">{String(count).padStart(2, '0')} {count === 1 ? 'entry' : 'entries'}</span></div><p>{topics[tag].description}</p><span class="topic-arrow" aria-hidden="true">↗</span></a>;
+      })}
+    </div>
+    {posts.length === 0 && <p class="topic-note">The subjects are set; the first published entries are still to come.</p>}
+  </div>
+</BaseLayout>
+<style>
+  .topics-list { border-top: 1px solid var(--color-border); }
+  .topic-row { position: relative; display: block; padding: 26px 35px 27px 0; border-bottom: 1px solid var(--color-border); text-decoration: none; }
+  .topic-title { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: baseline; }
+  h2 { font-size: 18px; letter-spacing: -0.3px; }
+  .folder { margin-right: 12px; color: var(--color-accent); }
+  .topic-count { color: var(--color-muted); font-size: 10px; }
+  .topic-row p { margin-top: 9px; margin-left: 23px; color: var(--color-muted); font-size: 12px; line-height: 1.8; }
+  .topic-arrow { position: absolute; top: 26px; right: 0; color: var(--color-muted); }
+  .topic-row:hover .topic-arrow { color: var(--color-accent); }
+  .topic-note { margin-top: 25px; color: var(--color-muted); font-size: 11px; }
+  @media (max-width: 600px) { h2 { font-size: 16px; } .topic-row p { font-size: 11px; } }
+</style>

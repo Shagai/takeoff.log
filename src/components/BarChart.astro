@@ -1,0 +1,21 @@
+---
+interface Props { data: {label:string;value:number}[]; xLabel: string; yLabel: string; caption: string; title?: string }
+const {data,xLabel,yLabel,caption,title='Bar chart'}=Astro.props;
+if (!data.length || data.some(d=>!Number.isFinite(d.value)||!d.label.trim())) throw new Error('BarChart requires labels and finite numeric values.');
+const left=68,right=560,top=28,bottom=250;
+const min=Math.min(0,...data.map(d=>d.value)),max=Math.max(0,...data.map(d=>d.value));
+const y=(v:number)=>bottom-(v-min)/(max-min||1)*(bottom-top);
+const slot=(right-left)/data.length;
+const ticks=Array.from({length:5},(_,i)=>min+(max-min)*i/4);
+---
+<figure class="static-chart">
+  <svg viewBox="0 0 600 330" role="img" aria-label={`${title}. ${caption}. Data table follows.`}>
+    <title>{title}</title><desc>{caption} Horizontal axis: {xLabel}. Vertical axis: {yLabel}.</desc>
+    {ticks.map(t=><g><line x1={left} x2={right} y1={y(t)} y2={y(t)} stroke="var(--border)"/><text x={left-12} y={y(t)+4} text-anchor="end">{Number(t.toPrecision(3))}</text></g>)}
+    <line x1={left} x2={right} y1={y(0)} y2={y(0)} stroke="var(--muted)"/>
+    {data.map((d,i)=><g><rect x={left+slot*(i+.2)} y={Math.min(y(d.value),y(0))} width={slot*.6} height={Math.abs(y(d.value)-y(0))} fill="var(--accent)" opacity=".8"/><text x={left+slot*(i+.5)} y={bottom+22} text-anchor="middle">{d.label}</text></g>)}
+    <text x={(left+right)/2} y="315" text-anchor="middle">{xLabel}</text><text transform="translate(16 140) rotate(-90)" text-anchor="middle">{yLabel}</text>
+  </svg>
+  <figcaption>{caption}</figcaption>
+  <details><summary>View chart data</summary><div class="table-scroll" tabindex="0" role="region" aria-label="Bar chart data"><table><caption>{title}: data</caption><thead><tr><th scope="col">{xLabel}</th><th scope="col">{yLabel}</th></tr></thead><tbody>{data.map(d=><tr><th scope="row">{d.label}</th><td>{d.value}</td></tr>)}</tbody></table></div></details>
+</figure>

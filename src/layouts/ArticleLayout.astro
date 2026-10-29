@@ -1,0 +1,62 @@
+---
+import type { MarkdownHeading } from 'astro';
+import type { Post } from '../lib/content';
+import { isPublished } from '../lib/content';
+import { formatDate, formatLogId } from '../lib/dates';
+import { readingTime } from '../lib/reading-time';
+import { absoluteUrl, withBase } from '../lib/paths';
+import { siteConfig } from '../data/site';
+import BaseLayout from './BaseLayout.astro';
+import TopicTag from '../components/TopicTag.astro';
+import TableOfContents from '../components/TableOfContents.astro';
+import ReadingProgress from '../components/ReadingProgress.astro';
+import CodeCopy from '../components/CodeCopy.astro';
+import MermaidDiagram from '../components/MermaidDiagram.astro';
+import '../styles/article.css';
+import 'katex/dist/katex.min.css';
+interface Props { post: Post; headings: MarkdownHeading[]; previous?: Post; next?: Post }
+const {post,headings,previous,next}=Astro.props;
+const {data}=post;
+const preview = !isPublished(data);
+const id = formatLogId(data.logId);
+const repository=siteConfig.repository;
+const history = repository && /^https:\/\/github\.com\/[^/]+\/[^/]+\/?$/.test(repository.url) ? `${repository.url.replace(/\/$/,'')}/commits/${encodeURIComponent(repository.branch)}/src/content/posts/${post.id.split('/').map(encodeURIComponent).join('/')}` : undefined;
+const jsonLd = {
+  '@context':'https://schema.org','@type':'BlogPosting',headline:data.title,description:data.description,
+  datePublished:data.publishedAt,...(data.updatedAt?{dateModified:data.updatedAt}:{}),
+  author:{'@type':'Person',name:siteConfig.author.name},
+  mainEntityOfPage:absoluteUrl(`/entries/${data.slug}/`),image:absoluteUrl('/og-default.svg'),
+};
+---
+<BaseLayout title={data.title} description={data.description} article noindex={preview}>
+  <Fragment slot="head">{!preview && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g,'\\u003c')} />}</Fragment>
+  <ReadingProgress />
+  <article id="entry-top" class="entry">
+    <header class="entry-header">
+      <p class="command-cue"><span aria-hidden="true">$</span> cat entries/{String(data.logId).padStart(3,'0')}.md</p>
+      <p class="entry-identifier">{id} {preview && <span class="draft-badge">DRAFT · LOCAL PREVIEW</span>}</p>
+      <h1>{data.title}</h1>
+      <p class="entry-deck">{data.description}</p>
+      <div class="entry-meta"><span>{preview?'Planned':'Published'} <time datetime={data.publishedAt}>{formatDate(data.publishedAt)}</time></span><span>~{readingTime(post.body || '')} min read</span><span>REV {String(data.revision).padStart(2,'0')}</span>{data.updatedAt && <span>Updated <time datetime={data.updatedAt}>{formatDate(data.updatedAt)}</time></span>}</div>
+      <div class="entry-tags">{data.tags.map(tag=><TopicTag tag={tag}/>)}</div>
+    </header>
+    <div class:list={['article-grid',{'has-toc':headings.some(h=>h.depth===2||h.depth===3)}]}>
+      <div class="reading-column">
+        {data.thesis && <aside class="thesis"><p>&gt;_ THE CENTRAL IDEA</p><div>{data.thesis}</div></aside>}
+        <div class="article-body"><slot/></div>
+        <footer class="entry-footer">
+          <p class="end-marker">END OF ENTRY — {id}</p>
+          <div class="author-block"><span class="author-symbol" aria-hidden="true">&gt;_</span><div><p>{siteConfig.author.name}</p><span>{siteConfig.author.bio}</span></div></div>
+          <nav class="entry-pagination" aria-label="Adjacent entries">
+            {previous && <a href={withBase(`/entries/${previous.data.slug}/`)}><span>← PREVIOUS ENTRY</span>{previous.data.title}</a>}
+            {next && <a href={withBase(`/entries/${next.data.slug}/`)}><span>NEXT ENTRY →</span>{next.data.title}</a>}
+          </nav>
+          <div class="entry-return"><a href={withBase('/archive/')}>← Transmission history</a>{history && <a href={history}>Source history on GitHub ↗</a>}</div>
+        </footer>
+      </div>
+      <TableOfContents headings={headings}/>
+    </div>
+  </article>
+  <CodeCopy />
+  <MermaidDiagram />
+</BaseLayout>

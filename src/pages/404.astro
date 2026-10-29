@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/paths';
+---
+<BaseLayout title="Entry not found" description="This path does not lead to an entry in the log." noindex>
+  <div class="page-content missing-page">
+    <p class="command-cue"><span class="prompt" aria-hidden="true">$</span> read requested_path</p>
+    <p class="error-code" aria-hidden="true">404<span>_</span></p>
+    <h1>This signal is missing.</h1>
+    <p class="missing-description">There’s no entry at this address.<br />The path may have changed, or it may never have existed.</p>
+    <div class="missing-links"><a class="text-link" href={withBase('/')}><span aria-hidden="true">←</span> Return home</a><a class="text-link" href={withBase('/archive/')}>Explore the archive <span aria-hidden="true">→</span></a></div>
+  </div>
+</BaseLayout>
+<style>
+  .missing-page { padding-top: clamp(54px, 8vw, 90px); padding-bottom: 30px; }
+  .error-code { margin-block: 33px 15px; font-size: clamp(65px, 11vw, 100px); line-height: 1.1; letter-spacing: -7px; }
+  .error-code span { color: var(--color-accent); }
+  h1 { font-size: clamp(23px, 4vw, 32px); letter-spacing: -1px; }
+  .missing-description { margin-top: 18px; color: var(--color-muted); font-size: 13px; line-height: 1.9; }
+  .missing-links { display: flex; flex-wrap: wrap; gap: 15px 28px; margin-top: 30px; }
+</style>

@@ -1,0 +1,70 @@
+---
+import { type Post, groupPostsByMonth, isPublished } from '../lib/content';
+import { formatDate, formatLogId } from '../lib/dates';
+import { withBase } from '../lib/paths';
+import TopicTag from './TopicTag.astro';
+interface Props { posts: Post[]; }
+const { posts } = Astro.props;
+const groups = groupPostsByMonth(posts);
+const mostRecentPublished = posts.find((post) => isPublished(post.data))?.data.slug;
+---
+<div class="timeline" aria-label="Entry timeline">
+  {groups.map((year) => (
+    <section class="timeline-year" aria-labelledby={`year-${year.year}`}>
+      <h2 id={`year-${year.year}`} class="year-heading">{year.year}<span aria-hidden="true">/</span></h2>
+      {year.months.map((month) => (
+        <div class="timeline-month">
+          <p class="month-heading">{month.label}</p>
+          {month.posts.map((post) => (
+            <article class:list={['timeline-item', { latest: post.data.slug === mostRecentPublished }]}>
+              <div class="timeline-date"><time datetime={post.data.publishedAt}>{formatDate(post.data.publishedAt)}</time></div>
+              <div class="timeline-content">
+                <div class="timeline-meta"><span class="log-id">{formatLogId(post.data.logId)}</span>{!isPublished(post.data) ? <span class="draft-badge">{post.data.draft ? 'DRAFT' : 'SCHEDULED'}</span> : post.data.slug === mostRecentPublished && <span class="latest-label">LATEST ENTRY</span>}</div>
+                <h3><a href={withBase(`/entries/${post.data.slug}/`)}>{post.data.title}</a></h3>
+                <p class="timeline-description">{post.data.description}</p>
+                <div class="timeline-tags">{post.data.tags.map((tag) => <TopicTag tag={tag} />)}</div>
+              </div>
+            </article>
+          ))}
+        </div>
+      ))}
+    </section>
+  ))}
+  <p class="beginning">BEGINNING OF RECORD<span aria-hidden="true">_</span></p>
+</div>
+<style>
+  .timeline { position: relative; padding-block: 5px 0; }
+  .timeline::before { position: absolute; content: ''; top: 20px; bottom: 10px; left: 120px; width: 1px; background: var(--color-border); }
+  .timeline-year + .timeline-year { padding-top: 32px; }
+  .year-heading { position: relative; margin-left: 148px; margin-bottom: 31px; font-size: 25px; line-height: 1; letter-spacing: -1px; }
+  .year-heading::before { position: absolute; content: ''; top: 8px; left: -31px; width: 7px; height: 7px; border: 1px solid var(--color-accent); background: var(--color-bg); }
+  .year-heading span { margin-left: 13px; color: var(--color-border); font-weight: 400; }
+  .month-heading { margin-left: 148px; margin-bottom: 7px; color: var(--color-muted); font-size: 9px; line-height: 1.8; letter-spacing: 1.5px; }
+  .timeline-month + .timeline-month { margin-top: 25px; }
+  .timeline-item { position: relative; display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 44px; padding-block: 19px 31px; }
+  .timeline-item::before { position: absolute; content: ''; top: 25px; left: 116px; width: 9px; height: 9px; border: 1px solid var(--color-accent); border-radius: 50%; background: var(--color-bg); }
+  .timeline-date { padding-top: 2px; color: var(--color-muted); font-size: 10px; text-align: right; }
+  .timeline-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; min-height: 18px; }
+  .log-id { color: var(--color-accent); font-size: 10px; letter-spacing: 0.8px; }
+  .latest-label { color: var(--color-muted); font-size: 8px; letter-spacing: 1px; }
+  h3 { margin-top: 9px; font-size: 18px; line-height: 1.6; letter-spacing: -0.4px; }
+  h3 a { text-decoration: none; }
+  .timeline-description { margin-top: 9px; color: var(--color-muted); font-size: 12px; line-height: 1.9; }
+  .timeline-tags { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 13px; }
+  .latest::before { background: var(--color-accent); box-shadow: 0 0 0 4px #7ee78708; }
+  .beginning { position: relative; margin-top: 24px; margin-left: 148px; color: var(--color-muted); font-size: 9px; letter-spacing: 1.1px; }
+  .beginning::before { position: absolute; content: ''; left: -31px; top: 5px; width: 7px; height: 7px; border: 1px solid var(--color-border); border-radius: 50%; background: var(--color-bg); }
+  .beginning span { padding-left: 5px; color: var(--color-accent); }
+  @media (max-width: 600px) {
+    .timeline::before { left: 4px; }
+    .year-heading, .month-heading, .beginning { margin-left: 28px; }
+    .year-heading::before, .beginning::before { left: -27px; }
+    .timeline-item { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 18px 0 28px 28px; }
+    .timeline-item::before { left: 0; top: 24px; }
+    .timeline-date { text-align: left; padding: 0; font-size: 9px; }
+    .timeline-meta { gap: 10px; }
+    h3 { margin-top: 7px; font-size: 16px; }
+    .timeline-description { font-size: 12px; }
+    .beginning { margin-top: 15px; font-size: 8px; }
+  }
+</style>

@@ -1,0 +1,27 @@
+---
+interface Props { data: {x:number;y:number}[]; xLabel: string; yLabel: string; caption: string; title?: string }
+const {data,xLabel,yLabel,caption,title='Line chart'}=Astro.props;
+if (!data.length || data.some(({x,y})=>!Number.isFinite(x)||!Number.isFinite(y))) throw new Error('LineChart requires finite numeric x/y data.');
+const left=68,right=560,top=28,bottom=260;
+const xMin=Math.min(...data.map(d=>d.x)),xMax=Math.max(...data.map(d=>d.x));
+const yMin=Math.min(0,...data.map(d=>d.y)),yMax=Math.max(0,...data.map(d=>d.y));
+const x=(v:number)=>left+(v-xMin)/(xMax-xMin||1)*(right-left);
+const y=(v:number)=>bottom-(v-yMin)/(yMax-yMin||1)*(bottom-top);
+const ticks=Array.from({length:5},(_,i)=>yMin+(yMax-yMin)*i/4);
+const path=data.map((d,i)=>`${i?'L':'M'}${x(d.x)},${y(d.y)}`).join(' ');
+---
+<figure class="static-chart">
+  <svg viewBox="0 0 600 320" role="img" aria-label={`${title}. ${caption}. Data table follows.`}>
+    <title>{title}</title><desc>{caption} Horizontal axis: {xLabel}. Vertical axis: {yLabel}.</desc>
+    {ticks.map(t=><g><line x1={left} x2={right} y1={y(t)} y2={y(t)} stroke="var(--border)"/><text x={left-12} y={y(t)+4} text-anchor="end">{Number(t.toPrecision(3))}</text></g>)}
+    <line x1={left} x2={left} y1={top} y2={bottom} stroke="var(--muted)"/>
+    <line x1={left} x2={right} y1={bottom} y2={bottom} stroke="var(--muted)"/>
+    <path d={path} fill="none" stroke="var(--accent)" stroke-width="2"/>
+    {data.map(d=><circle cx={x(d.x)} cy={y(d.y)} r="3" fill="var(--accent)"/>)}
+    <text x={left} y={bottom+22}>{xMin}</text><text x={right} y={bottom+22} text-anchor="end">{xMax}</text>
+    <text x={(left+right)/2} y="308" text-anchor="middle">{xLabel}</text>
+    <text transform="translate(16 145) rotate(-90)" text-anchor="middle">{yLabel}</text>
+  </svg>
+  <figcaption>{caption}</figcaption>
+  <details><summary>View chart data</summary><div class="table-scroll" tabindex="0" role="region" aria-label="Line chart data"><table><caption>{title}: data</caption><thead><tr><th scope="col">{xLabel}</th><th scope="col">{yLabel}</th></tr></thead><tbody>{data.map(d=><tr><td>{d.x}</td><td>{d.y}</td></tr>)}</tbody></table></div></details>
+</figure>

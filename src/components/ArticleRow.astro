@@ -1,0 +1,35 @@
+---
+import { type Post, isPublished } from '../lib/content';
+import { formatDate, formatLogId } from '../lib/dates';
+import { withBase } from '../lib/paths';
+import TopicTag from './TopicTag.astro';
+interface Props { post: Post; }
+const { post } = Astro.props;
+const { title, description, publishedAt, tags, logId, slug } = post.data;
+const preview = !isPublished(post.data);
+---
+<article class="article-row">
+  <div class="row-date"><time datetime={publishedAt}>{formatDate(publishedAt)}</time><span class="row-id">{formatLogId(logId)}</span></div>
+  <div class="row-body">
+    <h3><a href={withBase(`/entries/${slug}/`)}>{title}</a><span class="row-arrow" aria-hidden="true">↗</span></h3>
+    <p>{description}</p>
+    <div class="row-tags">{preview && <span class="draft-badge">{post.data.draft ? 'DRAFT' : 'SCHEDULED'}</span>}{tags.map((tag) => <TopicTag tag={tag} />)}</div>
+  </div>
+</article>
+<style>
+  .article-row { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 28px; padding-block: 29px 30px; border-bottom: 1px solid var(--color-border); }
+  .row-date { padding-top: 4px; font-size: 10px; color: var(--color-muted); }
+  .row-id { display: block; margin-top: 6px; font-size: 9px; letter-spacing: 0.6px; }
+  h3 { display: flex; gap: 16px; justify-content: space-between; font-size: 17px; line-height: 1.5; letter-spacing: -0.4px; }
+  h3 a { text-decoration: none; }
+  .row-arrow { flex: none; color: var(--color-muted); font-size: 14px; }
+  .article-row:has(a:hover) .row-arrow { color: var(--color-accent); }
+  p { max-width: 590px; margin-top: 9px; color: var(--color-muted); font-size: 12px; line-height: 1.9; }
+  .row-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 14px; margin-top: 13px; }
+  @media (max-width: 600px) {
+    .article-row { grid-template-columns: minmax(0, 1fr); gap: 10px; padding-block: 24px; }
+    .row-date { display: flex; align-items: center; gap: 14px; padding: 0; }
+    .row-id { margin: 0; }
+    h3 { font-size: 16px; }
+  }
+</style>

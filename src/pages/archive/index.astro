@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TimelineArchive from '../../components/TimelineArchive.astro';
+import { getPosts, isPublished } from '../../lib/content';
+import { withBase } from '../../lib/paths';
+const posts = await getPosts();
+const previews = posts.filter((post) => !isPublished(post.data));
+const publishedCount = posts.length - previews.length;
+const description = 'A chronological record of ideas, observations, and predictions from an accelerating world.';
+---
+<BaseLayout title="Transmission history" description={description}>
+  <div class="page-content">
+    <header class="page-header"><p class="command-cue"><span class="prompt" aria-hidden="true">$</span> cat archive/timeline.log</p><h1>Transmission history</h1><p class="page-description">{description}</p></header>
+    <div class="archive-status"><span><span class="status-dot" aria-hidden="true"></span>{String(publishedCount).padStart(2, '0')} published {publishedCount === 1 ? 'entry' : 'entries'}</span><span>NEWEST FIRST ↓</span></div>
+    {previews.length > 0 && <p class="development-notice"><strong>Local preview.</strong> Draft and scheduled entries are shown below for development. They are excluded from the published archive.</p>}
+    {posts.length === 0 && <div class="empty-state archive-empty"><h2>The record starts here.</h2><p>No entries have been published yet. When the first one is ready, it will become the beginning of this timeline.</p><a class="text-link" href={withBase('/rss.xml')}>Follow the RSS feed <span aria-hidden="true">→</span></a></div>}
+    <TimelineArchive posts={posts} />
+  </div>
+</BaseLayout>
+<style>
+  .archive-status { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 38px; padding-block: 0 20px; border-bottom: 1px solid var(--color-border); color: var(--color-muted); font-size: 10px; }
+  .archive-status > span:last-child { font-size: 8px; letter-spacing: 1px; }
+  .status-dot { display: inline-block; width: 5px; height: 5px; margin-right: 9px; vertical-align: 1px; background: var(--color-muted); border-radius: 50%; }
+  .archive-empty { margin-bottom: 30px; padding-top: 4px; border-bottom: 0; }
+  .archive-empty::before { top: 12px; }
+</style>

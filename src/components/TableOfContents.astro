@@ -1,0 +1,28 @@
+---
+import type { MarkdownHeading } from 'astro';
+interface Props { headings: MarkdownHeading[] }
+const headings = Astro.props.headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
+---
+{headings.length > 0 && <aside class="toc"><nav aria-label="Table of contents"><p class="toc-label">IN THIS ENTRY</p><ol>{headings.map((heading) => <li class:list={[{ 'toc-subsection': heading.depth === 3 }]}><a href={`#${heading.slug}`}>{heading.text.replace(/\s*#$/, '')}</a></li>)}</ol><a class="toc-back" href="#entry-top">↑ Back to top</a></nav></aside>}
+<script>
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc li a')];
+  const sections = links.map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1)))).filter((node): node is HTMLElement => Boolean(node));
+  if ('IntersectionObserver' in window && sections.length) {
+    const observer = new IntersectionObserver((entries) => {
+      const current = entries.find((entry) => entry.isIntersecting);
+      if (!current) return;
+      links.forEach((link) => {
+        if (link.hash === `#${current.target.id}`) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    }, { rootMargin: '-5% 0px -75% 0px' });
+    sections.forEach((section) => observer.observe(section));
+  }
+</script>
+<style>
+  .toc { position:sticky; top:3rem; align-self:start; font-size:.7rem; line-height:1.65; padding-left:1.5rem; border-left:1px solid var(--border); }
+  .toc-label { color:var(--muted); letter-spacing:.12em; font-size:.62rem; margin:0 0 1.2rem; }
+  ol { list-style:none; padding:0; margin:0; } li { margin:.7rem 0; } a { color:var(--muted); text-decoration:none; } a:hover,a[aria-current] { color:var(--accent); }
+  .toc-subsection { padding-left:.8rem; font-size:.66rem; } .toc-back { display:inline-block; margin-top:2rem; font-size:.63rem; }
+  @media(max-width:1000px) { .toc { display:none; } }
+</style>

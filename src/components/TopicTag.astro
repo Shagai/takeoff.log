@@ -1,0 +1,12 @@
+---
+import { topics, type TopicKey } from '../data/topics';
+import { withBase } from '../lib/paths';
+interface Props { tag: TopicKey; }
+const { tag } = Astro.props;
+---
+<a class="topic-tag" href={withBase(`/topics/${tag}/`)}>{topics[tag].name}</a>
+<style>
+  .topic-tag { display: inline-block; color: var(--color-muted); font-size: 10px; line-height: 1.7; text-decoration: none; }
+  .topic-tag::before { content: '#'; padding-right: 2px; color: #657b6a; }
+  .topic-tag:hover { color: var(--color-accent); }
+</style>

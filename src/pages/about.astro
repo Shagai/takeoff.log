@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../data/site';
+import { withBase } from '../lib/paths';
+---
+<BaseLayout title="About" description="About Jorge and takeoff.log: an engineering notebook on software, science, and the technological future.">
+  <div class="page-content">
+    <header class="page-header"><p class="command-cue"><span class="prompt" aria-hidden="true">$</span> cat about.md</p><h1>A notebook for the climb.</h1><p class="page-description">Code. Science. Uncertain futures.</p></header>
+    <div class="prose-page">{siteConfig.about.map((paragraph) => <p>{paragraph}</p>)}<h2>Why a log?</h2><p>A log preserves the thinking as well as the result. Entries have permanent identifiers, dated revisions, and room for a change of mind. The aim is to make the reasoning useful — even when a prediction turns out to be wrong.</p><h2>Follow along</h2><p>Start with the <a href={withBase('/archive/')}>transmission history</a>, find a <a href={withBase('/topics/')}>subject that interests you</a>, or subscribe through <a href={withBase('/rss.xml')}>RSS</a>.</p>{siteConfig.githubUrl && <p>You can also find the work on <a href={siteConfig.githubUrl}>GitHub</a>.</p>}</div>
+    <div class="about-signature"><span aria-hidden="true">—</span> {siteConfig.author.name}<span class="signature-cursor" aria-hidden="true">_</span></div>
+  </div>
+</BaseLayout>
+<style>
+  .about-signature { margin-top: 38px; color: var(--color-muted); font-size: 13px; }
+  .signature-cursor { color: var(--color-accent); }
+</style>

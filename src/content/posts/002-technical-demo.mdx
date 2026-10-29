@@ -1,0 +1,131 @@
+---
+logId: 2
+slug: technical-demo
+title: "Anatomy of a technical note"
+description: "Equations, code, diagrams, and data. A draft reference for writing with precision."
+publishedAt: 2026-10-29
+updatedAt: 2026-10-29
+revision: 1
+tags: [systems, cpp, physics]
+thesis: "An explanation is more useful when its equations, implementation, and evidence can be read together."
+draft: true
+---
+
+import Figure from '../../components/Figure.astro';
+import LineChart from '../../components/LineChart.astro';
+import BarChart from '../../components/BarChart.astro';
+
+This **unpublished demonstration** exercises the technical writing tools. All chart values below are synthetic examples, not benchmark results or predictions.
+
+## From an assumption to a model
+
+Consider a process whose useful throughput is $T(n)$. A simple illustrative model has a startup cost $a$ and a per-item cost $b$:
+
+$$
+T(n) = \frac{n}{a + bn}, \qquad a > 0,\ b > 0. \tag{1}
+$$
+
+The model approaches $1/b$ as the batch grows. The limit tells us what this model assumes, rather than proving a universal property of a real machine.
+
+### Keep the implementation close
+
+```cpp
+#include <span>
+#include <numeric>
+
+double mean(std::span<const double> values) {
+    if (values.empty()) return 0.0;
+    const auto sum = std::accumulate(values.begin(), values.end(), 0.0);
+    return sum / static_cast<double>(values.size());
+}
+```
+
+Input ownership, empty values, and numerical precision deserve explicit discussion. A short example is most useful when the surrounding prose acknowledges what it leaves out.[^precision]
+
+```rust
+let samples = [2_u64, 4, 8, 16];
+let total: u64 = samples.iter().sum();
+println!("{total}");
+```
+
+```bash
+npm run check
+npm test
+npm run build
+```
+
+```typescript
+type Sample = { batch: number; elapsedMs: number };
+const sample: Sample = { batch: 8, elapsedMs: 3.2 };
+```
+
+```json
+{ "fixture": true, "samples": 4, "unit": "milliseconds" }
+```
+
+```cmake
+cmake_minimum_required(VERSION 3.25)
+project(example LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 20)
+```
+
+## Draw the boundaries
+
+```mermaid
+flowchart LR
+    A[Input samples] --> B[Validate]
+    B --> C[Compute]
+    C --> D[Inspect result]
+    B -->|invalid| E[Explain error]
+```
+
+The diagram is rendered on demand. Its readable source is always available below it, including without JavaScript.
+
+<Figure
+  src="/images/research-loop.svg"
+  alt="Observation feeds a model, the model suggests an experiment, and the experiment feeds back into observation."
+  title="An iterative research loop"
+  caption="Figure 1. A deliberately simple local SVG, rendered through the MDX Figure component."
+  width={960}
+  height={300}
+/>
+
+## Show the data
+
+Use small static charts when they help explain a relationship. Both components include a companion table so the information is available beyond the graphic.
+
+<LineChart
+  title="Illustrative throughput"
+  data={[{x:1,y:20},{x:2,y:33},{x:4,y:50},{x:8,y:67},{x:16,y:80}]}
+  xLabel="Batch size (items)"
+  yLabel="Throughput (items/s)"
+  caption="Figure 2. Synthetic values showing diminishing returns as batches grow."
+/>
+
+<BarChart
+  title="Illustrative stage latency"
+  data={[{label:'Read',value:4},{label:'Parse',value:8},{label:'Compute',value:15},{label:'Write',value:5}]}
+  xLabel="Processing stage"
+  yLabel="Latency (ms)"
+  caption="Figure 3. Made-up stage costs for a formatting example, not measured performance."
+/>
+
+### Tables should stay tables
+
+| Parameter | Meaning | Example value | What to verify |
+| :--- | :--- | ---: | :--- |
+| Startup cost | Fixed work before useful processing | 40 ms | Measurement boundary and warmup |
+| Per-item cost | Incremental work for each item | 10 ms | Data distribution and cache behavior |
+| Batch size | Number of items processed together | 16 | Memory and latency constraints |
+
+## Leave a trail
+
+A technical entry can end with open questions and references. Link to primary sources, name the version you used, and revise the text when evidence changes. Maintain `revision` and `updatedAt` explicitly.
+
+## References
+
+- [MDX in Astro](https://docs.astro.build/en/guides/integrations-guide/mdx/)
+- [Mermaid flowchart syntax](https://mermaid.js.org/syntax/flowchart.html)
+- [KaTeX supported functions](https://katex.org/docs/supported.html)
+
+[^precision]: This is a formatting fixture. A numerical analysis should discuss floating-point error and choose an accumulation method appropriate to its data.

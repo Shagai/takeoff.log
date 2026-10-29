@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="title description">
+  <title id="title">takeoff.log</title>
+  <desc id="description">Notes from free fall into the singularity. Technical notes from an accelerating world.</desc>
+  <rect width="1200" height="630" fill="#0D1117"/>
+  <g font-family="'IBM Plex Mono', 'Courier New', monospace">
+    <text x="88" y="100" fill="#8B9992" font-size="23"><tspan fill="#7EE787">~/</tspan>thoughts<tspan fill="#7EE787">/</tspan></text>
+    <path d="M88 137H1112" stroke="#29372F"/>
+    <text x="88" y="300" fill="#DCE5DF" font-size="100" letter-spacing="-5">takeoff.log<tspan fill="#7EE787">_</tspan></text>
+    <text x="91" y="366" fill="#DCE5DF" font-size="27">Notes from free fall into the singularity.</text>
+    <text x="91" y="420" fill="#8B9992" font-size="20">Technical notes from an accelerating world.</text>
+    <path d="M88 513H1112" stroke="#29372F"/>
+    <text x="91" y="558" fill="#8B9992" font-size="17"><tspan fill="#7EE787">$</tspan> cat ideas / observe / revise</text>
+  </g>
+</svg>

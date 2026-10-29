@@ -1,0 +1,16 @@
+---
+import { render } from 'astro:content';
+import { getPosts, getPublishedPosts, type Post } from '../../lib/content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+export async function getStaticPaths() {
+  return (await getPosts()).map(post=>({params:{slug:post.data.slug},props:{post}}));
+}
+interface Props { post: Post }
+const {post}=Astro.props;
+const {Content,headings}=await render(post);
+const published=await getPublishedPosts();
+const index=published.findIndex(entry=>entry.data.slug===post.data.slug);
+const previous=index>=0?published[index+1]:undefined;
+const next=index>0?published[index-1]:undefined;
+---
+<ArticleLayout post={post} headings={headings} previous={previous} next={next}><Content/></ArticleLayout>

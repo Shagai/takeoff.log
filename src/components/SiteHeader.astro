@@ -1,0 +1,39 @@
+---
+import { withBase } from '../lib/paths';
+const navigation = [
+  { label: 'Home', path: '/' },
+  { label: 'Archive', path: '/archive/' },
+  { label: 'Topics', path: '/topics/' },
+  { label: 'About', path: '/about/' },
+  { label: 'Now', path: '/now/' },
+];
+const pathname = Astro.url.pathname;
+const isActive = (path: string) => path === '/'
+  ? pathname === withBase('/')
+  : pathname.startsWith(withBase(path));
+---
+<header class="site-header site-shell">
+  <a class="path-cue" href={withBase('/')} aria-label="~/thoughts/ — takeoff.log home"><span aria-hidden="true">~/</span>thoughts<span aria-hidden="true">/</span></a>
+  <nav aria-label="Main navigation">
+    <ul>
+      {navigation.map(({ label, path }) => (
+        <li><a href={withBase(path)} aria-current={isActive(path) ? 'page' : undefined}>{label}</a></li>
+      ))}
+      <li><a href={withBase('/rss.xml')} class="rss-link" aria-label="RSS feed">RSS <svg viewBox="0 0 16 16" width="11" height="11" fill="none" aria-hidden="true"><path d="M3 3a10 10 0 0 1 10 10M3 7a6 6 0 0 1 6 6" stroke="currentColor" stroke-width="1.5"/><circle cx="3.5" cy="12.5" r="1" fill="currentColor"/></svg></a></li>
+    </ul>
+  </nav>
+</header>
+<style>
+  .site-header { display: flex; align-items: center; justify-content: space-between; gap: 26px; min-height: 105px; border-bottom: 1px solid var(--color-border); }
+  .path-cue { color: var(--color-text); font-size: 13px; text-decoration: none; white-space: nowrap; }
+  .path-cue span { color: var(--color-accent); }
+  ul { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; list-style: none; margin: 0; padding: 0; }
+  nav a { display: inline-flex; align-items: center; gap: 5px; padding-block: 9px; color: var(--color-muted); font-size: 10px; line-height: 1.4; letter-spacing: 0.7px; text-decoration: none; text-transform: uppercase; }
+  nav a[aria-current='page'], nav a:hover { color: var(--color-accent); }
+  nav a[aria-current='page'] { text-decoration: underline; text-underline-offset: 7px; text-decoration-color: #7ee78765; }
+  @media (max-width: 700px) {
+    .site-header { align-items: flex-start; flex-direction: column; justify-content: center; gap: 12px; min-height: 126px; padding-block: 23px 17px; }
+    ul { gap: 20px; }
+  }
+  @media (max-width: 380px) { ul { gap: 14px; } nav a { font-size: 9px; letter-spacing: 0.35px; } }
+</style>

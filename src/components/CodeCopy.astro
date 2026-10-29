@@ -1,0 +1,27 @@
+<script>
+  document.querySelectorAll<HTMLElement>('.code-block').forEach((block) => {
+    const button = block.querySelector<HTMLButtonElement>('.code-copy');
+    const code = block.querySelector('pre code');
+    const status = block.querySelector('.copy-status');
+    if (!button || !code || !navigator.clipboard) return;
+    button.hidden = false;
+    const originalLabel = button.getAttribute('aria-label') || 'Copy code';
+    let reset: ReturnType<typeof setTimeout>;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(code.textContent || '');
+        button.textContent = 'Copied';
+        button.setAttribute('aria-label', 'Copied code');
+        if (status) status.textContent = 'Code copied to clipboard.';
+      } catch {
+        button.textContent = 'Select code';
+        button.setAttribute('aria-label', 'Select code to copy manually');
+        if (status) status.textContent = 'Copy unavailable. Select the code and copy it manually.';
+        const range = document.createRange(); range.selectNodeContents(code);
+        window.getSelection()?.removeAllRanges(); window.getSelection()?.addRange(range);
+      }
+      clearTimeout(reset);
+      reset = setTimeout(() => { button.textContent = 'Copy'; button.setAttribute('aria-label', originalLabel); if (status) status.textContent = ''; }, 2500);
+    });
+  });
+</script>

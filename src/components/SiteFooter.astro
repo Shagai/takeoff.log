@@ -1,0 +1,19 @@
+---
+import { siteConfig } from '../data/site';
+import { withBase } from '../lib/paths';
+---
+<footer class="site-footer site-shell">
+  <div class="footer-identity"><a href={withBase('/')} class="footer-brand">takeoff.log<span aria-hidden="true">_</span></a><p>Written with curiosity. Kept in plain text.</p></div>
+  <div class="footer-links"><a href={withBase('/archive/')}>Archive</a>{siteConfig.githubUrl && <a href={siteConfig.githubUrl}>GitHub <span aria-hidden="true">↗</span></a>}<a href={withBase('/rss.xml')}>RSS <span aria-hidden="true">↗</span></a></div>
+</footer>
+<style>
+  .site-footer { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: clamp(72px, 10vw, 128px); padding-block: 30px 42px; border-top: 1px solid var(--color-border); }
+  .footer-brand { font-size: 13px; text-decoration: none; }
+  .footer-brand span { color: var(--color-accent); }
+  p { margin-top: 7px; color: var(--color-muted); font-size: 10px; }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 22px; }
+  .footer-links a { color: var(--color-muted); font-size: 11px; text-decoration: none; }
+  .footer-links a:hover { color: var(--color-accent); }
+  .footer-links span { margin-left: 3px; }
+  @media (max-width: 600px) { .site-footer { align-items: flex-start; flex-direction: column; } }
+</style>

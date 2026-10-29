@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleRow from '../../components/ArticleRow.astro';
+import { topics, type TopicKey } from '../../data/topics';
+import { getPosts, isPublished } from '../../lib/content';
+import { withBase } from '../../lib/paths';
+
+export function getStaticPaths() {
+  return (Object.keys(topics) as TopicKey[]).map((slug) => ({ params: { slug }, props: { topic: slug } }));
+}
+interface Props { topic: TopicKey; }
+const { topic } = Astro.props;
+const posts = (await getPosts()).filter((post) => post.data.tags.includes(topic));
+const publishedCount = posts.filter((post) => isPublished(post.data)).length;
+const previewCount = posts.length - publishedCount;
+---
+<BaseLayout title={topics[topic].name} description={topics[topic].description}>
+  <div class="page-content">
+    <header class="page-header"><p class="command-cue"><span class="prompt" aria-hidden="true">$</span> ls -t topics/{topic}/</p><h1>{topics[topic].name}<span class="topic-slash" aria-hidden="true">/</span></h1><p class="page-description">{topics[topic].description}</p></header>
+    <section aria-labelledby="entries-heading">
+      <div class="section-heading"><h2 id="entries-heading">Entries</h2><span class="section-count">{String(publishedCount).padStart(2, '0')} published</span></div>
+      {previewCount > 0 && <p class="development-notice"><strong>Local preview.</strong> Unpublished entries appear here only during development.</p>}
+      {posts.length > 0 ? posts.map((post) => <ArticleRow post={post} />) : <div class="empty-state"><h3>An open line of inquiry.</h3><p>No entries have been published in this topic yet.</p></div>}
+    </section>
+    <a class="text-link topics-back" href={withBase('/topics/')}><span aria-hidden="true">←</span> All topics</a>
+  </div>
+</BaseLayout>
+<style>
+  .topic-slash { margin-left: 9px; color: var(--color-accent); }
+  .topics-back { display: inline-block; margin-top: 28px; }
+  .development-notice { margin-top: 22px; margin-bottom: 0; }
+</style>

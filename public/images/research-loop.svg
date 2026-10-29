@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="300" viewBox="0 0 960 300" role="img" aria-labelledby="title desc">
+<title id="title">The research loop</title><desc id="desc">Observation leads to model, then experiment, then back to observation.</desc>
+<rect width="960" height="300" fill="#10171C"/>
+<g fill="#111B16" stroke="#29372F"><rect x="50" y="80" width="230" height="90" rx="3"/><rect x="365" y="80" width="230" height="90" rx="3"/><rect x="680" y="80" width="230" height="90" rx="3"/></g>
+<g fill="#DCE5DF" font-family="monospace" font-size="23" text-anchor="middle"><text x="165" y="134">Observation</text><text x="480" y="134">Model</text><text x="795" y="134">Experiment</text></g>
+<g fill="none" stroke="#7EE787" stroke-width="2"><path d="M280 125h75m-12-7 12 7-12 7M595 125h75m-12-7 12 7-12 7M795 170v65H165v-55m-7 12 7-12 7 12"/></g>
+<text x="480" y="265" fill="#8B9992" font-family="monospace" font-size="15" text-anchor="middle">REVISE THE ASSUMPTIONS</text></svg>

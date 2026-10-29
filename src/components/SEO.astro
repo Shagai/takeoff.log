@@ -1,0 +1,36 @@
+---
+import { siteConfig } from '../data/site';
+import { absoluteUrl, withBase } from '../lib/paths';
+
+interface Props {
+  title: string;
+  description?: string;
+  noindex?: boolean;
+  article?: boolean;
+}
+const { title, description = siteConfig.description, noindex = false, article = false } = Astro.props;
+const pageTitle = title === siteConfig.name ? title : `${title} — ${siteConfig.name}`;
+const canonical = absoluteUrl(Astro.url.pathname, Astro.site);
+const socialImage = absoluteUrl('/og-default.svg', Astro.site);
+---
+<title>{pageTitle}</title>
+<meta name="description" content={description} />
+<meta name="theme-color" content="#0D1117" />
+{noindex && <meta name="robots" content="noindex, nofollow" />}
+<link rel="canonical" href={canonical} />
+<link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+<link rel="alternate" type="application/rss+xml" title={`${siteConfig.name} RSS`} href={withBase('/rss.xml')} />
+<meta property="og:type" content={article ? 'article' : 'website'} />
+<meta property="og:site_name" content={siteConfig.name} />
+<meta property="og:title" content={pageTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={socialImage} />
+<meta property="og:image:alt" content={`${siteConfig.name} — ${siteConfig.subtitle}`} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={pageTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={socialImage} />
+<meta name="twitter:image:alt" content={`${siteConfig.name} — ${siteConfig.subtitle}`} />

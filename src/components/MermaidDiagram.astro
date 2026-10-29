@@ -1,0 +1,32 @@
+<script>
+  const figures = [...document.querySelectorAll<HTMLElement>('[data-mermaid]')];
+  if (figures.length) {
+    const renderDiagrams = async () => {
+      const { default: mermaid } = await import('mermaid');
+      mermaid.initialize({ startOnLoad:false, securityLevel:'strict', theme:'base', fontFamily:'IBM Plex Mono, monospace', themeVariables:{ primaryColor:'#111B16', primaryTextColor:'#DCE5DF', primaryBorderColor:'#7EE787', lineColor:'#8B9992', background:'#0D1117', fontSize:'14px' } });
+      for (const [index, figure] of figures.entries()) {
+        const source = figure.querySelector('pre code')?.textContent;
+        const target = figure.querySelector<HTMLElement>('.mermaid-rendered');
+        if (!source || !target) continue;
+        try {
+          const { svg } = await mermaid.render(`entry-diagram-${index}`, source);
+          target.innerHTML = svg;
+          target.querySelector('svg')?.setAttribute('role', 'img');
+          target.querySelector('svg')?.setAttribute('aria-label', figure.querySelector('figcaption')?.textContent || 'Article diagram; text source below');
+          figure.querySelector('details')?.removeAttribute('open');
+          figure.dataset.rendered = 'true';
+        } catch {
+          target.textContent = 'Diagram rendering unavailable. The source is shown below.';
+          document.getElementById(`dentry-diagram-${index}`)?.remove();
+        }
+      }
+    };
+    // Import the diagram engine only when a diagram approaches the viewport.
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) { observer.disconnect(); void renderDiagrams().catch(() => {}); }
+      }, {rootMargin:'300px'});
+      figures.forEach((figure) => observer.observe(figure));
+    } else void renderDiagrams().catch(() => {});
+  }
+</script>

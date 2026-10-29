@@ -1,0 +1,24 @@
+# Dependencies and generated build files
+node_modules/
+dist/
+.astro/
+*.tsbuildinfo
+
+# Local environment settings (keep the example trackable)
+.env
+.env.*
+!.env.example
+
+# Test reports and preview artifacts
+test-results/
+playwright-report/
+coverage/
+.playwright-cli/
+output/
+
+# Local caches and logs
+.npm-cache/
+*.log
+
+# macOS metadata
+.DS_Store

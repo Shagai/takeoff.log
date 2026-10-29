@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { now } from '../data/now';
+import { formatDate } from '../lib/dates';
+import { withBase } from '../lib/paths';
+const hasContent = Boolean(now.introduction || now.sections.some((section) => section.items.length > 0));
+---
+<BaseLayout title="Now" description="A small, occasionally updated record of current projects, ideas, and reading.">
+  <div class="page-content">
+    <header class="page-header"><p class="command-cue"><span class="prompt" aria-hidden="true">$</span> cat now.md</p><h1>Right now.</h1><p class="page-description">A small record of current projects, ideas, and reading.<br />A snapshot, updated by hand.</p></header>
+    {now.updatedAt && <p class="last-updated">LAST UPDATED <time datetime={now.updatedAt}>{formatDate(now.updatedAt)}</time></p>}
+    {hasContent ? <div class="prose-page">{now.introduction && <p>{now.introduction}</p>}{now.sections.filter((section) => section.items.length > 0).map((section) => <section><h2>{section.title}</h2><ul>{section.items.map((item) => <li>{item}</li>)}</ul></section>)}</div> : <div class="empty-state now-empty"><h2>A snapshot is still to come.</h2><p>This page hasn’t been filled in yet. When there’s an update, the date and a few notes on what’s occupying my attention will appear here.</p><a class="text-link" href={withBase('/about/')}>About the person behind the log <span aria-hidden="true">→</span></a></div>}
+  </div>
+</BaseLayout>
+<style>
+  .last-updated { margin-bottom: 30px; color: var(--color-muted); font-size: 9px; letter-spacing: 0.8px; }
+  .last-updated time { margin-left: 12px; color: var(--color-text); letter-spacing: 0; }
+  .now-empty { border-top: 1px solid var(--color-border); }
+</style>
