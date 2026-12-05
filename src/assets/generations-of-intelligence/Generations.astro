@@ -1,0 +1,33 @@
+---
+import Illustration from './Illustration.astro';
+
+const stages = [
+  { id: 'G₀', title: 'Biological intelligence', detail: 'Human civilization', y: 61, color: '#93b59b' },
+  { id: 'G₁', title: 'Augmented intelligence', detail: 'Humans + cognitive tools', y: 137, color: '#91cf9a' },
+  { id: 'G₂', title: 'Superhuman collaborators', detail: 'Broad expertise + oversight', y: 213, color: 'var(--accent)' },
+  { id: 'G₃', title: 'Autonomous superintelligence', detail: 'Beyond independent oversight', y: 350, color: 'var(--muted)' },
+  { id: 'G₄+', title: 'Successor intelligences', detail: 'AI-developed successors', y: 426, color: 'var(--muted)' },
+];
+---
+
+<Illustration id="generations" title="Generations of intelligence" height={472}
+  description="Five successive generations of intelligence, with a proposed stabilization boundary separating independently supervisable superhuman collaborators from autonomous superintelligence."
+  caption="Conceptual generations of intelligence, distinguished by the relationship between artificial capability, autonomy and human oversight. The proposed stabilization boundary is illustrative rather than a measurable threshold.">
+  <text x="18" y="25" fill="var(--muted)" font-size="15">Schematic progression</text>
+
+  <g fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M36 81V119m-4-5 4 5 4-5 M36 157V195m-4-5 4 5 4-5 M36 233V265" stroke="var(--accent)"/>
+    <path d="M36 311V332m-4-5 4 5 4-5 M36 370V408m-4-5 4 5 4-5" stroke="var(--muted)" stroke-dasharray="3 4"/>
+    <path d="M18 269H342 M18 307H342" stroke="var(--transition)" stroke-dasharray="6 5"/>
+  </g>
+  <text x="180" y="294" text-anchor="middle" fill="var(--transition)" font-size="15" font-weight="500">Proposed stabilization boundary</text>
+
+  {stages.map(({ id, title, detail, y, color }) => (
+    <g fill={color} transform={`translate(0 ${y})`}>
+      <rect x="17" y="-13" width="38" height="32" rx="3" fill="var(--code-bg)" stroke={color}/>
+      <text x="36" y="9" text-anchor="middle" font-weight="600">{id}</text>
+      <text x="69" y="0" font-weight="500">{title}</text>
+      <text x="69" y="22" font-size="15" fill="var(--muted)">{detail}</text>
+    </g>
+  ))}
+</Illustration>
