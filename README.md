@@ -62,10 +62,10 @@ The homepage, archive, topics, adjacent-article navigation, RSS, and sitemap all
 
 ## Technical writing
 
-Use the two included drafts as working examples:
+The two technical demos are fixtures, not publication drafts. They do not use up the real post sequence. Run `TAKEOFF_LOG_EXAMPLES=1 npm run dev` to preview the demos instead of regular drafts (browser tests enable this automatically):
 
-- `src/content/posts/001-initializing-the-log.md`
-- `src/content/posts/002-technical-demo.mdx`
+- `src/content/examples/001-initializing-the-log.md`
+- `src/content/examples/002-technical-demo.mdx`
 
 Markdown supports headings and anchors, tables, blockquotes, references, footnotes, highlighted fenced code, and math. Write inline math with `$E = mc^2$`; display math uses `$$` on separate lines. Explicit equation numbers use LaTeX `\tag{1}` inside a display equation. KaTeX renders at build time.
 

@@ -1,0 +1,55 @@
+---
+const doublingYears = 0.5;
+const durationYears = 5;
+const totalDoublings = durationYears / doublingYears;
+const values = Array.from({ length: totalDoublings + 1 }, (_, doublings) => ({
+  years: doublings * doublingYears,
+  doublings,
+  multiple: 2 ** doublings,
+}));
+const ticks = values.filter(({ doublings }) => doublings % 2 === 0);
+
+const left = 46;
+const right = 335;
+const top = 52;
+const bottom = 201;
+const x = (years: number) => left + (years / durationYears) * (right - left);
+const y = (doublings: number) => bottom - (doublings / totalDoublings) * (bottom - top);
+---
+<figure class="article-figure">
+  <svg width="360" height="260" viewBox="0 0 360 260" role="img" aria-labelledby="throughput-title" aria-describedby="throughput-desc"
+    fill="var(--muted)" font-size="15" style="display:block;width:100%;max-width:30rem;height:auto;margin-inline:auto;font-family:var(--font-mono)">
+    <title id="throughput-title">Verified throughput doublings over five years</title>
+    <desc id="throughput-desc">Under the toy model's six-month doubling time, elapsed years 0 through 5 correspond to 0 through 10 doublings. The final throughput is 1,024 times the baseline. The table below gives half-year values.</desc>
+    <rect x="0.5" y="0.5" width="359" height="259" rx="3" fill="var(--panel)" stroke="var(--border)"/>
+    <text x="16" y="28" fill="var(--color-text)">Throughput doublings</text>
+    {ticks.map(({ years, doublings }) => (
+      <g>
+        <path d={`M${left} ${y(doublings)}H${right} M${x(years)} ${top}V${bottom}`} fill="none" stroke="var(--border)"/>
+        <text x={left - 11} y={y(doublings) + 5} text-anchor="end">{doublings}</text>
+        <text x={x(years)} y={bottom + 21} text-anchor="middle">{years}</text>
+      </g>
+    ))}
+    <path d={`M${left} ${top}V${bottom}H${right}`} fill="none" stroke="var(--muted)"/>
+    <path d={`M${left} ${bottom}L${right} ${top}`} fill="none" stroke="var(--accent)" stroke-width="2"/>
+    {values.map(({ years, doublings }) => <circle cx={x(years)} cy={y(doublings)} r="2.8" fill="var(--accent)"/>)}
+    <text x={(left + right) / 2} y="246" text-anchor="middle" fill="var(--color-text)">Elapsed time (years)</text>
+  </svg>
+  <figcaption>Figure 2. Toy model with a six-month doubling time and fixed problem mix, resource limits, and verification standard. The vertical axis counts doublings.</figcaption>
+  <details>
+    <summary>View chart data</summary>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Throughput doubling data">
+      <table>
+        <caption>Toy throughput at half-year intervals</caption>
+        <thead>
+          <tr><th scope="col">Elapsed years</th><th scope="col">Doublings</th><th scope="col">Times baseline rate</th></tr>
+        </thead>
+        <tbody>
+          {values.map(({ years, doublings, multiple }) => (
+            <tr><th scope="row">{years}</th><td>{doublings}</td><td>{multiple.toLocaleString('en-US')}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </details>
+</figure>

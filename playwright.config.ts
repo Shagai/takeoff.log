@@ -23,6 +23,6 @@ export default defineConfig({
     url: baseURL,
     reuseExistingServer: false,
     timeout: 120_000,
-    env: { SITE_URL: baseURL, SITE_BASE: '/', GITHUB_REPOSITORY: '', ASTRO_TELEMETRY_DISABLED: '1' },
+    env: { SITE_URL: baseURL, SITE_BASE: '/', GITHUB_REPOSITORY: '', ASTRO_TELEMETRY_DISABLED: '1', TAKEOFF_LOG_EXAMPLES: '1' },
   },
 });

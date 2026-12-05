@@ -4,9 +4,11 @@ import { glob, type Loader } from 'astro/loaders';
 import { parsePostFrontmatter, postSchema } from './lib/validation';
 import { validateUniquePosts } from './lib/post-utils';
 
+// Technical demos are opt-in fixtures, not entries that consume publishing IDs.
+const previewExamples = import.meta.env.DEV && process.env.TAKEOFF_LOG_EXAMPLES === '1';
 const postFiles = glob({
-  pattern: '**/*.{md,mdx}',
-  base: './src/content/posts',
+  pattern: previewExamples ? 'examples/**/*.{md,mdx}' : 'posts/**/*.{md,mdx}',
+  base: './src/content',
   // Keep every source visible: custom slugs must not overwrite another entry.
   generateId: ({ entry }) => entry,
 });

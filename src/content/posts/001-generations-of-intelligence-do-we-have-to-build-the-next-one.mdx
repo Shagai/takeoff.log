@@ -1,0 +1,110 @@
+---
+logId: 1
+slug: generations-of-intelligence-do-we-have-to-build-the-next-one
+title: "Generations of Intelligence: Do We Have to Build the Next One?"
+description: "If bounded AI can keep advancing science, what would justify building a successor that humans can no longer independently supervise?"
+publishedAt: 2026-12-05
+revision: 1
+tags: [ai, systems, futures]
+draft: false
+---
+
+import ThreeClocks from '../../assets/generations-of-intelligence/ThreeClocks.astro';
+import ThroughputDoublings from '../../assets/generations-of-intelligence/ThroughputDoublings.astro';
+import StabilizationPaths from '../../assets/generations-of-intelligence/StabilizationPaths.astro';
+
+Imagine a lab runs a shutdown drill. The AI stops taking new actions. Now the team has to reproduce one of yesterday’s results and pick up the experiment it left running. They have the logs, the data, and the legal authority to take over. They still can’t do it. Nothing went rogue. The lab just built a workflow it no longer knows how to run without the AI.
+
+I’d time two things in that drill: how long it takes to stop the system, and how long it takes people to resume the work without it. The second is the test I’d want a lab to pass before it gives an AI more authority to build its successor. The [Alan Turing Institute’s discussion of shutdown drills and fallback](https://www.turing.ac.uk/news/publications/frontier-ai-risks-practical-way-forward) explains why a stop button alone isn’t enough.
+
+## Three clocks
+
+The **physical clock** tracks the time it takes to run experiments, build facilities, and get equipment or power online. The **human and institutional clock** tracks how quickly people learn a method, reproduce a result, or decide who is accountable for acting on it. The **intelligence clock**, in the narrow sense I mean here, tracks how fast a research system can make repeatable progress through a cycle of proposing, testing, and revising ideas. All three run in calendar time. AI could shorten the cycle of developing new methods even where people still need years to learn them or decide how to use them.
+
+<figure class="article-figure">
+  <ThreeClocks />
+  <figcaption>Figure 1. A faster cycle of reasoning can leave a project waiting on an experiment, an independent review, or a facility that has yet to be built.</figcaption>
+</figure>
+
+By a *generation* of intelligence I mean a qualitative transition. A class of problems that used to be out of reach becomes tractable under meaningful constraints. That might include designing a successor, and even then it might cover only part of the job. A model release is a version change. A throughput doubling is a change in how much comparable work gets done per unit of time. A release can deliver either kind of advance, and several doublings on familiar work can pass before any new class of problems opens up.
+
+## What a doubling buys
+
+Suppose a lab repeatedly samples from the same family of research problems at comparable difficulty. Let $R(t)$ be the rate of outputs that pass independent verification at calendar time $t$, given a stated budget for compute, experiment access, and reviewer time. On a task such as proving a specified class of formal statements, the lab would count accepted proofs under a fixed checking protocol. It would report the task mix and resource constraints alongside the rate. With $R(0)>0$, the number of throughput doublings since the baseline is
+
+$$
+G(t) = \log_2\!\left(\frac{R(t)}{R(0)}\right).
+$$
+
+For a toy calculation, assume smooth exponential growth with a six-month doubling time and the same problem mix, resource limits, and verification standard throughout. With $t$ in years, $G(t)=2t$. After five years, ten doublings give a final rate of $2^{10}=1{,}024$ times the baseline.
+
+<ThroughputDoublings />
+
+Over the full interval, the accumulated output is the area under the *throughput* curve, expressed here in years of work at the starting rate.
+
+$$
+\begin{aligned}
+\tau(t) &= \int_0^t \frac{R(s)}{R(0)}\,ds, \\
+\tau(5) &= \frac{0.5\,(2^{10}-1)}{\ln 2} \approx 738.
+\end{aligned}
+$$
+
+At the starting rate it would take about 738 years to produce the same volume of this stipulated workload. Discoveries have a different accounting. One result can open a field, ten results can duplicate the same insight, and the next question may require a method outside the original problem family.
+
+Parallelism helps when the work really is independent. A team can test many designs at once, but a follow-up experiment that depends on the first result still has to wait. If generating candidates gets cheap and checking them stays expensive, the queue moves to the reviewers or the lab. A physical test has its own runtime, and adding test capacity may involve building a facility. Once one of those limits binds, the assumed growth in *verified* throughput stops describing the system, however quickly it can generate proposals.
+
+## How far ahead can we see?
+
+Suppose an AI discovers a mathematical technique in March. In June, researchers use that technique to develop a better learning algorithm. By September, a system trained with the new algorithm solves a problem that was previously out of reach. Each step depends on the one before it. A January forecast might anticipate this kind of feedback while lacking the concepts it would need to describe the September result.
+
+That suggests an intellectual prediction horizon. We can still reason about constraints we understand, such as how long an experiment must run. Specific outcomes become harder to anticipate when they depend on successive breakthroughs. Five years might be near enough to plan a research facility and too far ahead to know what its first experiments will be trying to test.
+
+## Capability and authority
+
+There is a great deal worth doing with a system that is exceptionally good at one part of a workflow. In the CASP14 protein-structure assessment, AlphaFold substantially outperformed other prediction methods and in many cases approached the accuracy of experimental structures. That is an example of a specialized capability delivering value through the predictions it produces. Researchers can decide which predictions are worth following up and what evidence they need to act on them. [1]
+
+Now consider asking an AI to run an entire program. The permissions grow as it chooses objectives, acquires resources, changes the tools it relies on, or initiates work on more capable successors. Autonomy can save real time here. Requiring approval for every routine step can consume the people it was meant to free. The consequential question is where the authority to change the program itself resides, including the authority to expand the system's own scope.
+
+Alignment asks whether the system pursues acceptable objectives. By *intellectual sovereignty* I mean the ability of people and institutions to form their own judgments about consequential decisions and act on them. In practice, that means understanding the basis for a decision well enough to challenge it, overriding the system when necessary, and recovering without its help.
+
+Even a benevolent system can become indispensable. Imagine a lab whose staff retain the legal right to suspend an AI-run workflow but can no longer reproduce its evidence, reconstruct current operating decisions, or resume critical work after a shutdown. The right to intervene matters only if someone can exercise it and handle the consequences.
+
+## What could keep moving under a ceiling?
+
+Call the option *generational stabilization*. Keep using strong research tools while declining to deliberately expand the combinations of capability and autonomy that people have the hardest time independently controlling. The boundary would apply to the deployed system, including tool access, the duration of unsupervised work, and its ability to carry out successor development. A single intelligence score would miss these distinctions.
+
+A ceiling on capability expansion can leave room for knowledge to grow if the tools inside the boundary can still help answer open questions, people and facilities can check the answers, and the results can inform subsequent work within the same boundary. A fixed set of tools can help evaluate new hypotheses, rerun analyses on new data, and narrow down experiments. Those results accumulate even while the frontier of what the system can do on its own stays roughly in place. Some questions would still take longer, and others could remain out of reach.
+
+<figure class="article-figure">
+  <StabilizationPaths />
+  <figcaption>Figure 3. Each step marks the transition to a new generation. The three panels share a schematic time axis. Under stabilization, the frontier holds steady while people adapt and useful work can keep accumulating.</figcaption>
+</figure>
+
+Suppose an AI produces a viable design for a fusion reactor in three weeks. Producing the same design in three seconds would save nearly three weeks and still leave years of construction and commissioning. A different design that works with materials we can already manufacture could save far more time. The value of a capability gain depends on which bottleneck it changes.
+
+Stable model weights alone tell us little about operational reach. Copies working in parallel can increase what a system can accomplish, especially when they share memory or tools. Integration can also concentrate authority. A dozen teams that all rely on one provider to interpret their evidence may lose the ability to check one another's work. A meaningful boundary has to survive these changes in deployment.
+
+## Plan A and the case for staying longer
+
+In *AI 2040: Plan A*, the capability-scaling supplement describes slowing scaling nearly to a halt around what the authors call max-controllable AI. In that stage, the consortium works on alignment and evaluation, with room for slow scaling if control improves. The authors weigh the benefit of further delay against the risk that the agreement erodes or a covert project advances. The intended trajectory leads to a handoff once confidence in alignment is high enough to justify it. The dates belong to the scenario. The control limit depends on the available techniques and the evidence about how well they work. [2]
+
+The question here is whether a slowdown could become a durable choice with no presumption of handoff. Suppose the case for alignment strengthens while human institutions remain unable to independently audit or reverse the consequences of delegation. Alignment progress might be enough to change the decision under Plan A's terms. Someone who gives independent human control substantial weight could look at the same evidence and favor keeping the boundary in place.
+
+That choice has costs on both sides. Delay can defer better tools for urgent research, and some work may require longer autonomous runs to be practical. Serious failures can also happen well below any proposed frontier, especially when many systems act on the same mistaken signal. An agreement can lose participants as the perceived advantage of moving first grows. Measurements can miss long-horizon capabilities that emerge from combinations of tools. Even with a fixed compute budget, better algorithms can shift what is possible. Hernandez and Brown documented this mechanism on one narrow benchmark by showing that reaching AlexNet-level ImageNet performance took less training compute as methods improved. [3]
+
+## What would change the decision?
+
+I would want evidence from the actual system and from the people expected to control it. Four questions would shape a decision to extend, tighten, or relax a boundary.
+
+- **What work is the boundary costing?** Compare independently verified outputs under bounded and more permissive workflows on the same problem classes. Record which investigations stall, where delay matters, and whether the extra authority was responsible for the improvement.
+- **What can the deployed system now do?** Repeat independent evaluations when tools, permissions, model efficiency, or the number of cooperating copies change. Look for shifts in the longest tasks it can complete and in its ability to expand its own operating scope.
+- **Can people still intervene?** Give an independent team the underlying artifacts and ask it to reproduce a consequential result, challenge a recommendation, and run a recovery drill with the system disconnected. Record whether critical work can resume within a time the institution can tolerate.
+- **Is the agreement still credible?** Check who can inspect activity, whether missing coverage grows as methods change, and what participants actually do when an incident or a competitive shock puts the agreement under pressure.
+
+Those tests can move the decision in either direction. If new authority yields independently verified gains on urgent work and people demonstrate they can still intervene, a limited expansion has a stronger case. If useful work continues inside the boundary while expanded trials expose failures of oversight, keeping the limit has a stronger case. If coordination itself is weakening, the risks of racing ahead and of being overtaken both belong in the decision. The burden should rise with the irreversibility of the delegation. A system's ability to design a successor gives its operators a new choice. The case for exercising that choice depends on what people would gain and what they would still be able to take back.
+
+## References
+
+1. Jumper et al. (2021). [Highly accurate protein structure prediction with AlphaFold](https://doi.org/10.1038/s41586-021-03819-2).
+2. *AI 2040: Plan A*. [Capability Scaling Strategy, Stage 2](https://ai-2040.com/supplements/capability-scaling-strategy).
+3. Hernandez and Brown (2020). [Measuring the Algorithmic Efficiency of Neural Networks](https://arxiv.org/abs/2005.04305).

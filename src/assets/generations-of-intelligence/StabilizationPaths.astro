@@ -1,0 +1,37 @@
+---
+const sharedFrontier = 'M22 139H53V129H94V119H132V109';
+---
+
+<svg width="360" height="440" viewBox="0 0 360 440" role="img" aria-labelledby="stabilization-title" aria-describedby="stabilization-desc"
+  style="display:block;width:100%;max-width:30rem;height:auto;margin-inline:auto;font-family:var(--font-mono)">
+  <title id="stabilization-title">Continued acceleration and stabilization</title>
+  <desc id="stabilization-desc">Three schematic panels share a time axis. After a policy choice, frontier capability keeps rising in increasingly frequent steps under continued acceleration and holds steady under deliberate stabilization during a period of human adaptation. The bottom panel shows cumulative useful work rising under both paths.</desc>
+  <rect x="0.5" y="0.5" width="359" height="439" rx="3" fill="var(--panel)" stroke="var(--border)"/>
+
+  <g font-size="15" fill="var(--color-text)">
+    <text x="22" y="29" font-weight="500">Frontier capability</text>
+    <path d="M22 52H47" fill="none" stroke="var(--accent)" stroke-width="2"/>
+    <text x="57" y="57">Continued acceleration</text>
+    <path d="M22 170H47" fill="none" stroke="var(--color-text)" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="57" y="175">Deliberate stabilization</text>
+    <text x="232" y="249" text-anchor="middle" fill="var(--muted)" font-size="14">Human adaptation period</text>
+    <path d="M22 285H338" stroke="var(--border)"/>
+    <text x="22" y="310" font-weight="500">Cumulative useful work</text>
+    <text x="132" y="422" text-anchor="middle" fill="var(--muted)">Policy choice</text>
+    <text x="338" y="422" text-anchor="end" fill="var(--muted)">Time →</text>
+  </g>
+
+  <g fill="none" stroke="var(--muted)" stroke-linejoin="round">
+    <path d="M22 69V148H338 M22 187V266H338 M22 323V397H338l-5-4"/>
+    <path d="M132 69V148 M132 187V266 M132 323V407" stroke-dasharray="2 4"/>
+  </g>
+
+  <g fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d={sharedFrontier} stroke="var(--muted)"/>
+    <path d={sharedFrontier} transform="translate(0 118)" stroke="var(--muted)"/>
+    <path d="M22 389C63 387 103 380 132 369" stroke="var(--muted)"/>
+    <path d="M132 109H183V101H228V93H265V85H294V77H315V69H333 M132 369C203 357 275 345 333 326" stroke="var(--accent)"/>
+    <path d="M132 227H333 M132 369L333 349" stroke="var(--color-text)" stroke-dasharray="6 4"/>
+  </g>
+  <circle cx="132" cy="227" r="3" fill="var(--color-text)"/>
+</svg>
