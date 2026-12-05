@@ -1,37 +1,57 @@
 ---
-const sharedFrontier = 'M22 139H53V129H94V119H132V109';
+import Illustration from './Illustration.astro';
+
+const boundaryX = 150;
+const generations = ['G₄', 'G₃', 'G₂', 'G₁', 'G₀'];
 ---
 
-<svg width="360" height="440" viewBox="0 0 360 440" role="img" aria-labelledby="stabilization-title" aria-describedby="stabilization-desc"
-  style="display:block;width:100%;max-width:30rem;height:auto;margin-inline:auto;font-family:var(--font-mono)">
-  <title id="stabilization-title">Continued acceleration and stabilization</title>
-  <desc id="stabilization-desc">Three schematic panels share a time axis. After a policy choice, frontier capability keeps rising in increasingly frequent steps under continued acceleration and holds steady under deliberate stabilization during a period of human adaptation. The bottom panel shows cumulative useful work rising under both paths.</desc>
-  <rect x="0.5" y="0.5" width="359" height="439" rx="3" fill="var(--panel)" stroke="var(--border)"/>
+<Illustration id="generational-stabilization" title="Generational stabilization and knowledge growth" height={449}
+  description="Two aligned schematic diagrams show the intelligence frontier stabilizing at generation G₂ while accumulated scientific knowledge continues increasing over time. A dashed staircase shows the alternative of progressing to generations G₃ and G₄."
+  caption="Generational stabilization separates the expansion of autonomous intellectual capability from the accumulation of knowledge. Scientific progress can continue within a stable capability boundary, although its future rate and ultimate limits remain uncertain.">
+  <rect x={boundaryX} y="105" width="188" height="136" fill="var(--accent)" opacity=".08"/>
+  <rect x={boundaryX} y="308" width="188" height="103" fill="var(--accent)" opacity=".08"/>
 
-  <g font-size="15" fill="var(--color-text)">
-    <text x="22" y="29" font-weight="500">Frontier capability</text>
-    <path d="M22 52H47" fill="none" stroke="var(--accent)" stroke-width="2"/>
-    <text x="57" y="57">Continued acceleration</text>
-    <path d="M22 170H47" fill="none" stroke="var(--color-text)" stroke-width="2" stroke-dasharray="6 4"/>
-    <text x="57" y="175">Deliberate stabilization</text>
-    <text x="232" y="249" text-anchor="middle" fill="var(--muted)" font-size="14">Human adaptation period</text>
-    <path d="M22 285H338" stroke="var(--border)"/>
-    <text x="22" y="310" font-weight="500">Cumulative useful work</text>
-    <text x="132" y="422" text-anchor="middle" fill="var(--muted)">Policy choice</text>
-    <text x="338" y="422" text-anchor="end" fill="var(--muted)">Time →</text>
+  <g font-size="15" fill="var(--muted)">
+    <text x="18" y="28">Schematic</text>
+    <text x="18" y="62" fill="var(--color-text)" font-size="17" font-weight="500">A · Intelligence frontier</text>
+    <text x="18" y="300" fill="var(--color-text)" font-size="17" font-weight="500">B · Accumulated knowledge</text>
+    <text x={boundaryX} y="93" text-anchor="middle" fill="var(--transition)">Stabilization begins</text>
+    <text x="338" y="436" text-anchor="end">Time →</text>
   </g>
 
-  <g fill="none" stroke="var(--muted)" stroke-linejoin="round">
-    <path d="M22 69V148H338 M22 187V266H338 M22 323V397H338l-5-4"/>
-    <path d="M132 69V148 M132 187V266 M132 323V407" stroke-dasharray="2 4"/>
+  {generations.map((generation, index) => (
+    <g>
+      <text x="40" y={109 + index * 28 + 5} text-anchor="end" fill="var(--muted)" font-size="15">{generation}</text>
+      <path d={`M49 ${109 + index * 28}H338`} stroke="var(--border)"/>
+    </g>
+  ))}
+  <g fill="none" stroke="var(--muted)">
+    <path d="M49 105V241H338 M49 308V411H338"/>
+    <path d="M49 335H338 M49 373H338" stroke="var(--border)"/>
+  </g>
+  <path d={`M${boundaryX} 100V241 M${boundaryX} 308V411`} stroke="var(--transition)" stroke-dasharray="5 4"/>
+
+  <g fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M49 221H86V193H150V165H338" stroke="var(--accent)"/>
+    <path d="M216 165V137H280V109H338" stroke="var(--muted)" stroke-dasharray="5 4"/>
+    <path d="M49 399C89 397 117 388 150 380S205 373 240 354S296 329 338 321" stroke="var(--accent)"/>
   </g>
 
-  <g fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d={sharedFrontier} stroke="var(--muted)"/>
-    <path d={sharedFrontier} transform="translate(0 118)" stroke="var(--muted)"/>
-    <path d="M22 389C63 387 103 380 132 369" stroke="var(--muted)"/>
-    <path d="M132 109H183V101H228V93H265V85H294V77H315V69H333 M132 369C203 357 275 345 333 326" stroke="var(--accent)"/>
-    <path d="M132 227H333 M132 369L333 349" stroke="var(--color-text)" stroke-dasharray="6 4"/>
+  <g font-size="14">
+    <path d="M18 257H42" stroke="var(--accent)" stroke-width="2"/>
+    <text x="50" y="262" fill="var(--color-text)">Generational stabilization</text>
+    <path d="M18 273H42" stroke="var(--muted)" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="50" y="278" fill="var(--muted)">Continued capability expansion</text>
   </g>
-  <circle cx="132" cy="227" r="3" fill="var(--color-text)"/>
-</svg>
+  <div slot="note" class="conclusion">A stable intelligence frontier does not necessarily imply a static civilization.</div>
+</Illustration>
+
+<style>
+  .conclusion {
+    border-top: 1px solid var(--border);
+    margin: 0;
+    padding: .8rem 1rem 1rem;
+    color: var(--color-text);
+    font: .8rem/1.6 var(--font-mono);
+  }
+</style>

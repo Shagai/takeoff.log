@@ -1,0 +1,50 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  description: string;
+  caption: string;
+  height: number;
+}
+
+const { id, title, description, caption, height } = Astro.props;
+---
+
+<figure class="generation-figure">
+  <div class="illustration">
+    <svg width="360" height={height} viewBox={`0 0 360 ${height}`} role="img"
+      aria-labelledby={`${id}-title`} aria-describedby={`${id}-desc`}>
+      <title id={`${id}-title`}>{title}</title>
+      <desc id={`${id}-desc`}>{description}</desc>
+      <slot />
+    </svg>
+    <slot name="note" />
+  </div>
+  <figcaption>{caption}</figcaption>
+</figure>
+
+<style>
+  .generation-figure {
+    margin-inline: auto;
+    max-width: 28rem;
+    --transition: #edbf75;
+    --physical: #a4b8c9;
+  }
+
+  .illustration {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--code-bg);
+    font-family: var(--font-mono);
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    fill: var(--color-text);
+    font-size: 16px;
+  }
+
+  .generation-figure figcaption { font-size: .75rem; }
+</style>

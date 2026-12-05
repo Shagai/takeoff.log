@@ -1,0 +1,120 @@
+---
+import Illustration from './Illustration.astro';
+
+const years = 5;
+const logGrowth = 2 * Math.log(2);
+const throughput = (t: number) => 2 ** (2 * t);
+const accumulated = (t: number) => Math.expm1(logGrowth * t) / logGrowth;
+const baseline = (t: number) => t;
+const finalRate = throughput(years).toLocaleString('en-US');
+const finalOutput = Math.round(accumulated(years));
+
+const left = 51;
+const right = 337;
+const rate = { top: 81, bottom: 197, max: throughput(years), ticks: [0, 256, 512, 768, 1024] };
+const output = { top: 314, bottom: 447, max: 800, ticks: [200, 400, 600, 800] };
+const timeTicks = Array.from({ length: years + 1 }, (_, year) => year);
+const x = (t: number) => left + (right - left) * t / years;
+const y = (value: number, panel: typeof rate) =>
+  panel.bottom - (panel.bottom - panel.top) * value / panel.max;
+
+function curve(model: (t: number) => number, panel: typeof rate) {
+  // The half-year checkpoints all fall on this fixed, evenly spaced sample.
+  const samples = 100;
+  return Array.from({ length: samples + 1 }, (_, index) => {
+    const t = years * index / samples;
+    return `${index === 0 ? 'M' : 'L'}${x(t).toFixed(2)} ${y(model(t), panel).toFixed(2)}`;
+  }).join(' ');
+}
+
+const ratePath = curve(throughput, rate);
+const accumulatedPath = curve(accumulated, output);
+const areaPath = `${ratePath} L${right} ${rate.bottom} H${left} Z`;
+const baselineEnd = y(baseline(years), output);
+const outputEnd = y(accumulated(years), output);
+---
+
+<Illustration id="research-throughput" title="Five years of research at a six-month doubling time" height={527}
+  description="Two mathematical graphs on linear scales show research throughput reaching 1,024 times its baseline after five years, with accumulated output equivalent to approximately 738 years at the original rate. Constant baseline throughput yields five years of output."
+  caption="Under a hypothetical six-month doubling time, five calendar years produce approximately 738 baseline-equivalent years of research output. This calculation assumes sustained growth, comparable workloads and consistent verification standards.">
+  <g font-size="15" fill="var(--muted)">
+    <text x="16" y="29" fill="var(--color-text)" font-size="17" font-weight="500">A · Research throughput</text>
+    <text x="16" y="50">Multiples of baseline rate</text>
+    <text x="16" y="263" fill="var(--color-text)" font-size="17" font-weight="500">B · Accumulated research output</text>
+    <text x="16" y="284">Baseline-equivalent research years</text>
+    <text x="194" y="512" text-anchor="middle">Elapsed calendar years</text>
+  </g>
+
+  {[rate, output].map((panel) => (
+    <g>
+      {timeTicks.map((year) => (
+        <g>
+          <path d={`M${x(year)} ${panel.top}V${panel.bottom}`} stroke="var(--border)"/>
+          <text x={x(year)} y={panel.bottom + 20} text-anchor="middle" fill="var(--muted)" font-size="15">{year}</text>
+        </g>
+      ))}
+      {panel.ticks.map((tick) => (
+        <g>
+          <path d={`M${left} ${y(tick, panel)}H${right}`} stroke="var(--border)"/>
+          <text x={left - 6} y={y(tick, panel) + 5} text-anchor="end" fill="var(--muted)" font-size="14">{tick.toLocaleString('en-US')}</text>
+        </g>
+      ))}
+      <path d={`M${left} ${panel.top}V${panel.bottom}H${right}`} fill="none" stroke="var(--muted)"/>
+    </g>
+  ))}
+  <text x={left - 6} y={output.bottom + 5} text-anchor="end" fill="var(--muted)" font-size="14">0</text>
+  <path d={areaPath} fill="var(--accent)" opacity=".18"/>
+  <g fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d={ratePath}/>
+    <path d={accumulatedPath}/>
+  </g>
+  <circle cx={right} cy={rate.top} r="3.5" fill="var(--accent)"/>
+  <text x={right} y="70" text-anchor="end" fill="var(--accent)" font-size="15">{finalRate}× baseline rate</text>
+  <g fill="var(--color-text)" font-size="15">
+    <text x="64" y="128">{finalOutput} baseline-equivalent</text>
+    <text x="64" y="147">years under the curve</text>
+    <path d="M250 151L319 170" stroke="var(--muted)"/>
+  </g>
+
+  <path d={`M${left} ${y(baseline(0), output)}L${right} ${baselineEnd}`} stroke="var(--physical)" stroke-width="1.6" stroke-dasharray="4 4"/>
+  <circle cx={right} cy={outputEnd} r="3.5" fill="var(--accent)"/>
+  <circle cx={right} cy={baselineEnd} r="3" fill="var(--physical)"/>
+  <text x={right - 12} y={outputEnd + 4} text-anchor="end" fill="var(--accent)" font-size="15">≈{finalOutput} years</text>
+  <path d={`M${right + 4} ${baselineEnd + 4}L${right + 9} 484H${right + 3}`} fill="none" stroke="var(--physical)"/>
+  <text x={right - 5} y="490" text-anchor="end" fill="var(--physical)" font-size="15">{baseline(years)} at baseline rate</text>
+
+  <div slot="note" class="model-note">
+    <p>Illustrative model · Six-month doubling time</p>
+    <dl>
+      <div><dt>Calendar time</dt><dd>{years} years</dd></div>
+      <div><dt>Final rate</dt><dd>{finalRate}×</dd></div>
+      <div><dt>Equivalent output</dt><dd>{finalOutput} years</dd></div>
+    </dl>
+  </div>
+</Illustration>
+
+<style>
+  .model-note {
+    border-top: 1px solid var(--border);
+    padding: .9rem .6rem 1rem;
+    text-align: center;
+  }
+
+  .model-note p {
+    margin: 0 0 .8rem;
+    color: var(--muted);
+    font: .75rem/1.5 var(--font-mono);
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .35rem;
+    margin: 0;
+    font: .75rem/1.4 var(--font-mono);
+  }
+
+  dl > div { display: flex; flex-direction: column; gap: .25rem; }
+  dt { order: 1; }
+  dd { margin: 0; color: var(--accent); font-size: clamp(.875rem, 2.3vw, 1.1rem); font-weight: 500; }
+</style>

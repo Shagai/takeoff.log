@@ -60,6 +60,10 @@ draft: true
 
 The homepage, archive, topics, adjacent-article navigation, RSS, and sitemap all derive from the collection. Production excludes drafts and future entries everywhere. Newest dates sort first; date ties sort by descending permanent `logId`. Reading time is an estimate at roughly 200 words/minute with fenced code discounted.
 
+### Review a revision of a published entry
+
+Keep the proposed revision on a local review branch and preview it with `npm run dev` at the existing entry URL. Preserve the original publication date, `logId`, `slug`, and `draft: false` for the published entry, and increment `revision` in the review branch. A local production build from that branch includes the proposed revision. Publication requires explicit approval followed by integration into `main` and deployment from `main`. For LOG_001 REV 02, the review branch is `draft/log-001-rev-02`.
+
 ## Technical writing
 
 The two technical demos are fixtures, not publication drafts. They do not use up the real post sequence. Run `TAKEOFF_LOG_EXAMPLES=1 npm run dev` to preview the demos instead of regular drafts (browser tests enable this automatically):
