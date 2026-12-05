@@ -1,0 +1,54 @@
+---
+import FigureFrame from './FigureFrame.astro';
+
+const xStart = 46;
+const xEnd = 331;
+const yBaseline = 174;
+const yTop = 18;
+const plotX = (x: number) => xStart + ((x + 8) / 16) * (xEnd - xStart);
+const plotY = (y: number) => yBaseline - y * (yBaseline - yTop);
+const xTicks = [-8, -4, 0, 4, 8];
+const yTicks = [0, 0.25, 0.5, 0.75, 1];
+const points = Array.from({ length: 161 }, (_, index) => {
+  const x = -8 + index / 10;
+  const y = 1 / (1 + Math.exp(x));
+  return `${plotX(x).toFixed(3)},${plotY(y).toFixed(3)}`;
+}).join(' ');
+const caption = 'The loss function used in a counterexample documented by DeepMind’s Lean formalization of Bayesian Learning for Dynamic Inference. The function approaches zero but never attains it at any real input. It has an infimum of zero and no minimum.';
+---
+<FigureFrame number="004" caption={caption}>
+  <svg width="350" height="220" viewBox="0 0 350 220" role="img"
+    aria-labelledby="infimum-title" aria-describedby="infimum-desc">
+    <title id="infimum-title">A loss function with infimum zero and no minimum</title>
+    <desc id="infimum-desc">The function one divided by one plus exp of x is plotted from minus eight to eight. It decreases through one half at zero and stays strictly above the dashed zero line, approaching it as x grows.</desc>
+    <rect class="figure-panel" x=".5" y=".5" width="349" height="219" rx="3" />
+    {xTicks.map((value) => (
+      <g>
+        <path d={`M${plotX(value)} ${yTop}V${yBaseline + 5}`} stroke="var(--border)" />
+        <text x={plotX(value)} y="193" text-anchor="middle" class="figure-muted" font-size="14">
+          {value < 0 ? `−${-value}` : value}
+        </text>
+      </g>
+    ))}
+    {yTicks.map((value) => (
+      <g>
+        <path d={`M${xStart - 4} ${plotY(value)}H${xEnd}`} stroke="var(--border)" />
+        <text x="37" y={plotY(value) + 5} text-anchor="end" class="figure-muted" font-size="13.5">{value}</text>
+      </g>
+    ))}
+    <path d={`M${xStart} ${yTop}V${yBaseline}`} stroke="var(--figure-wire)" />
+    <path d={`M${xStart} ${yBaseline}H${xEnd}`} stroke="var(--figure-amber)" stroke-dasharray="4 4" />
+    <polyline points={points} fill="none" stroke="var(--accent)" stroke-width="2.2" />
+    <circle cx={plotX(0)} cy={plotY(0.5)} r="3" fill="var(--accent)" />
+    <g font-size="14" text-anchor="end">
+      <text x="323" y="98" class="figure-warning">INFIMUM = 0</text>
+      <text x="323" y="119" class="figure-warning">NEVER ATTAINED</text>
+      <text x="331" y="210" class="figure-muted">x</text>
+    </g>
+    <text x="55" y="47" class="figure-muted" font-size="14">f(x)</text>
+  </svg>
+</FigureFrame>
+
+<style>
+  svg { max-width: 34rem; }
+</style>

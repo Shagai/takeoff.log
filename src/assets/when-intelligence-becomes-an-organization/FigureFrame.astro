@@ -1,0 +1,39 @@
+---
+interface Props {
+  number: string;
+  caption: string;
+}
+
+const { number, caption } = Astro.props;
+---
+<figure class="article-figure organization-figure">
+  <slot />
+  <figcaption><strong>FIG_{number}</strong> — {caption}</figcaption>
+</figure>
+
+<style>
+  .organization-figure {
+    --figure-wire: #71877a;
+    --figure-amber: #e1b870;
+  }
+
+  .organization-figure :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-inline: auto;
+    font-family: var(--font-mono);
+    fill: var(--color-text);
+  }
+
+  .organization-figure :global(.figure-panel) {
+    fill: var(--panel);
+    stroke: var(--border);
+  }
+
+  .organization-figure :global(.figure-muted) { fill: var(--muted); }
+  .organization-figure :global(.figure-accent) { fill: var(--accent); }
+  .organization-figure :global(.figure-warning) { fill: var(--figure-amber); }
+
+  figcaption strong { color: var(--accent); }
+</style>

@@ -1,0 +1,100 @@
+---
+import FigureFrame from './FigureFrame.astro';
+
+const workers = [23, 47, 71, 95, 125, 149, 173, 197];
+const caption = 'From individual interactions to persistent artificial organizations. Conceptual interpretation of the HPMA architecture described by Leopold Aschenbrenner.';
+---
+<FigureFrame number="001" caption={caption}>
+  <div class="evolution-panels">
+    <svg width="220" height="282" viewBox="0 0 220 282" role="img"
+      aria-labelledby="evolution-chatbot-title" aria-describedby="evolution-chatbot-desc">
+      <title id="evolution-chatbot-title">Chatbot — question</title>
+      <desc id="evolution-chatbot-desc">A human sends a question to a single model.</desc>
+      <rect class="figure-panel" x=".5" y=".5" width="219" height="281" rx="3" />
+      <g fill="none" stroke="var(--figure-wire)" stroke-width="1.25">
+        <rect x="56" y="59" width="108" height="34" rx="2" />
+        <path d="M110 93v24m-4-5 4 5 4-5" />
+        <rect x="56" y="118" width="108" height="34" rx="2" />
+      </g>
+      <g text-anchor="middle">
+        <text x="110" y="34" class="figure-accent" font-size="17">CHATBOT</text>
+        <g font-size="15">
+          <text x="110" y="81">Human</text>
+          <text x="110" y="140">Model</text>
+        </g>
+        <text x="110" y="249" class="figure-muted" font-size="13">Unit of delegation</text>
+        <text x="110" y="269" font-size="16">Question</text>
+      </g>
+    </svg>
+
+    <svg width="220" height="282" viewBox="0 0 220 282" role="img"
+      aria-labelledby="evolution-agent-title" aria-describedby="evolution-agent-desc">
+      <title id="evolution-agent-title">Agent — task</title>
+      <desc id="evolution-agent-desc">A human delegates a task to an agent that uses code, web and file tools.</desc>
+      <rect class="figure-panel" x=".5" y=".5" width="219" height="281" rx="3" />
+      <g fill="none" stroke="var(--figure-wire)" stroke-width="1.25">
+        <rect x="56" y="59" width="108" height="34" rx="2" />
+        <path d="M110 93v24m-4-5 4 5 4-5" />
+        <rect x="56" y="118" width="108" height="34" rx="2" />
+        <path d="M110 152v27M45 179h130m-130 0v14m65-14v14m65-14v14" />
+        <rect x="16" y="193" width="58" height="29" rx="2" />
+        <rect x="81" y="193" width="58" height="29" rx="2" />
+        <rect x="146" y="193" width="58" height="29" rx="2" />
+      </g>
+      <g text-anchor="middle">
+        <text x="110" y="34" class="figure-accent" font-size="17">AGENT</text>
+        <g font-size="15">
+          <text x="110" y="81">Human</text>
+          <text x="110" y="140">Agent</text>
+        </g>
+        <g font-size="13">
+          <text x="45" y="212">Code</text>
+          <text x="110" y="212">Web</text>
+          <text x="175" y="212">Files</text>
+          <text x="110" y="249" class="figure-muted">Unit of delegation</text>
+        </g>
+        <text x="110" y="269" font-size="16">Task</text>
+      </g>
+    </svg>
+
+    <svg width="220" height="282" viewBox="0 0 220 282" role="img"
+      aria-labelledby="evolution-hpma-title" aria-describedby="evolution-hpma-desc">
+      <title id="evolution-hpma-title">Highly persistent multi-agent system — objective</title>
+      <desc id="evolution-hpma-desc">A human supervises a coordinator intermittently. The coordinator works with two managers, each connected to four illustrative workers.</desc>
+      <rect class="figure-panel" x=".5" y=".5" width="219" height="281" rx="3" />
+      <g fill="none" stroke-width="1.25">
+        <rect x="56" y="59" width="108" height="34" rx="2" stroke="var(--figure-wire)" />
+        <path d="M110 93v23" stroke="var(--figure-wire)" stroke-dasharray="3 3" />
+        <g stroke="var(--accent)">
+          <rect x="44" y="116" width="132" height="29" rx="2" />
+          <path d="M110 145v9M59 163v-9h102v9M59 186v8m-36 8v-8h72v8m-48-8v8m24-8v8M161 186v8m-36 8v-8h72v8m-48-8v8m24-8v8" />
+          <rect x="20" y="163" width="78" height="23" rx="2" />
+          <rect x="122" y="163" width="78" height="23" rx="2" />
+          {workers.map((x) => <rect x={x - 7} y="202" width="14" height="10" rx="1" />)}
+        </g>
+      </g>
+      <g text-anchor="middle">
+        <text x="110" y="34" class="figure-accent" font-size="17">HPMA</text>
+        <g font-size="15">
+          <text x="110" y="81">Human</text>
+          <text x="110" y="135">Coordinator</text>
+        </g>
+        <g font-size="12.5">
+          <text x="59" y="179">Manager</text>
+          <text x="161" y="179">Manager</text>
+          <text x="110" y="226" class="figure-muted">Workers</text>
+          <text x="110" y="249" class="figure-muted">Unit of delegation</text>
+        </g>
+        <text x="110" y="269" font-size="16">Objective</text>
+      </g>
+    </svg>
+  </div>
+</FigureFrame>
+
+<style>
+  .evolution-panels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+
+  @media (max-width: 620px) {
+    .evolution-panels { grid-template-columns: minmax(0, 17rem); justify-content: center; gap: .75rem; }
+  }
+</style>

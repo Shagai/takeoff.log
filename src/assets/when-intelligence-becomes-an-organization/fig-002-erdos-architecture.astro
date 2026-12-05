@@ -1,0 +1,80 @@
+---
+import FigureFrame from './FigureFrame.astro';
+
+const workers = Array.from({ length: 9 }, (_, index) => ({
+  name: `W${index + 1}`,
+  x: 40 + 35 * index,
+}));
+const caption = 'Simplified architecture of the persistent multi-agent research organization constructed for Erdős Problem #406. The system combines repeated research cycles, shared memory, human supervision and formal verification.';
+---
+<FigureFrame number="002" caption={caption}>
+  <svg width="360" height="573" viewBox="0 0 360 573" role="img"
+    aria-labelledby="erdos-architecture-title" aria-describedby="erdos-architecture-desc">
+    <title id="erdos-architecture-title">Research organization for Erdős Problem #406</title>
+    <desc id="erdos-architecture-desc">The human sets objectives, intervenes strategically and manages the computational budget. The coordinator sets strategy, generates assignments, tracks dependencies and reconciles progress across nine workers. Workers maintain Git repositories, a journal, a dependency graph, reports, counterexamples and failed approaches. They use Lean 4, Mathlib, continuous integration, independent audits and reproducible builds. Both infrastructure branches feed back to the coordinator and support the research manuscript. The conjecture remains open.</desc>
+    <rect class="figure-panel" x=".5" y=".5" width="359" height="572" rx="3" />
+    <g fill="none" stroke="var(--figure-wire)" stroke-width="1.4">
+      <path d="M180 107v25m-4-20 4-5 4 5m-8 15 4 5 4-5M180 239v40M40 279h280" />
+      {workers.map(({ x }) => <path d={`M${x} 279v10m0 29v17`} />)}
+      <path d="M40 335h280M95 335v18m170-18v18M95 499v14l44 20m126-34v14l-44 20" />
+    </g>
+    <g fill="none" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="4 4">
+      <path d="M18 421H10V186h53M342 421h8V186h-53" />
+    </g>
+    <g fill="none" stroke="var(--accent)" stroke-width="1.2">
+      <path d="m58 182 5 4-5 4m244-8-5 4 5 4" />
+    </g>
+    <g fill="var(--code-bg)" stroke="var(--figure-wire)" stroke-width="1.15">
+      <rect x="63" y="16" width="234" height="91" rx="2" />
+      <rect x="63" y="132" width="234" height="107" rx="2" />
+      {workers.map(({ x }) => <rect x={x - 14} y="289" width="28" height="29" rx="2" />)}
+      <rect x="18" y="353" width="154" height="146" rx="2" />
+      <rect x="188" y="353" width="154" height="146" rx="2" />
+      <rect x="76" y="526" width="208" height="32" rx="2" stroke="var(--accent)" />
+    </g>
+    <g text-anchor="middle">
+      <g class="figure-accent" font-size="14">
+        <text x="180" y="41">HUMAN SUPERVISOR</text>
+        <text x="180" y="157">RESEARCH COORDINATOR</text>
+        <text x="95" y="377" font-size="13.5">PERSISTENT MEMORY</text>
+        <text x="265" y="377" font-size="13">FORMAL VERIFICATION</text>
+        <text x="180" y="547">RESEARCH MANUSCRIPT</text>
+      </g>
+      <g font-size="14">
+        <text x="180" y="61">Research objectives</text>
+        <text x="180" y="79">Strategic interventions</text>
+        <text x="180" y="97">Computational budget</text>
+        <text x="180" y="177">Research strategy</text>
+        <text x="180" y="195">Assignment generation</text>
+        <text x="180" y="213">Dependency tracking</text>
+        <text x="180" y="231">Progress reconciliation</text>
+        {workers.map(({ name, x }) => <text x={x} y="308">{name}</text>)}
+      </g>
+      <g font-size="13.5">
+        <text x="95" y="398">Git repositories</text>
+        <text x="95" y="416">Research journal</text>
+        <text x="95" y="434">Dependency graph</text>
+        <text x="95" y="452">Research reports</text>
+        <text x="95" y="470">Counterexamples</text>
+        <text x="95" y="488">Failed approaches</text>
+        <text x="265" y="398">Lean 4 · Mathlib</text>
+        <text x="265" y="416">Continuous</text>
+        <text x="265" y="434">integration</text>
+        <text x="265" y="452">Independent audits</text>
+        <text x="265" y="470">Reproducible</text>
+        <text x="265" y="488">builds</text>
+      </g>
+    </g>
+  </svg>
+  <p class="conjecture">ORIGINAL CONJECTURE: OPEN</p>
+</FigureFrame>
+
+<style>
+  svg { max-width: 30rem; }
+  .conjecture {
+    margin: .65rem 0 0;
+    text-align: center;
+    color: var(--figure-amber);
+    font: 500 .76rem/1.5 var(--font-mono);
+  }
+</style>

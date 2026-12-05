@@ -1,0 +1,54 @@
+---
+import FigureFrame from './FigureFrame.astro';
+
+const alpha = Math.log(2) / Math.log(3);
+const delta = (2 * alpha - 1) * (1 - alpha) / (5 - 2 * alpha);
+const results = [
+  { label: 'Narkiewicz · classical bound', value: alpha, color: 'var(--figure-wire)' },
+  { label: 'Han Yu · November 2026 preprint', value: alpha - delta, color: 'var(--figure-wire)' },
+  { label: 'This project · upper endpoint', value: 0.57716456, color: 'var(--accent)' },
+];
+const axisStart = 16;
+const axisWidth = 257;
+const barWidth = (exponent: number) => (exponent / 0.7) * axisWidth;
+const ticks = [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7];
+const caption = 'Selected asymptotic counting exponents for powers of two whose ternary expansions omit the digit two. The selection is partial. The project’s bar uses the upper endpoint of its verified exponent enclosure. Different constants and domains can change which bound is numerically tighter at a fixed X.';
+---
+<FigureFrame number="003" caption={caption}>
+  <svg width="360" height="256" viewBox="0 0 360 256" role="img"
+    aria-labelledby="counting-exponents-title" aria-describedby="counting-exponents-desc">
+    <title id="counting-exponents-title">Selected asymptotic counting exponents for Erdős Problem #406</title>
+    <desc id="counting-exponents-desc">{results.map(({ label, value }) => `${label}: ${value.toFixed(6)}.`).join(' ')} Smaller exponents give stronger asymptotic restrictions.</desc>
+    <rect class="figure-panel" x=".5" y=".5" width="359" height="255" rx="3" />
+    <text x="16" y="26" font-size="14" class="figure-accent">ASYMPTOTIC COUNTING EXPONENT</text>
+    {ticks.map((tick) => {
+      const x = axisStart + barWidth(tick);
+      return (
+        <g>
+          <path d={`M${x} 41V202`} stroke="var(--border)" />
+          <path d={`M${x} 202v5`} stroke="var(--figure-wire)" />
+          <text x={x} y="223" text-anchor={tick === 0 ? 'start' : 'middle'} class="figure-muted" font-size="13.5">
+            {tick === 0 ? '0' : tick.toFixed(1)}
+          </text>
+        </g>
+      );
+    })}
+    <path d={`M${axisStart} 202h${axisWidth}`} stroke="var(--figure-wire)" />
+    {results.map(({ label, value, color }, index) => {
+      const y = 56 + index * 52;
+      const width = barWidth(value);
+      return (
+        <g>
+          <text x={axisStart} y={y} font-size="14">{label}</text>
+          <rect x={axisStart} y={y + 9} width={width} height="13" fill={color} />
+          <text x={axisStart + width + 9} y={y + 21} font-size="14">{value.toFixed(6)}</text>
+        </g>
+      );
+    })}
+    <text x="16" y="243" font-size="13.5" class="figure-accent">LOWER IS STRONGER</text>
+  </svg>
+</FigureFrame>
+
+<style>
+  svg { max-width: 34rem; }
+</style>

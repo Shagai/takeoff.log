@@ -1,0 +1,485 @@
+---
+logId: 2
+slug: when-intelligence-becomes-an-organization
+title: "When Intelligence Becomes an Organization"
+description: "Highly persistent multi-agent systems, autonomous mathematical research, and the emergence of continuous integration for human knowledge."
+publishedAt: 2026-12-05
+revision: 1
+tags: [ai, systems, futures]
+draft: true
+---
+
+import AIEvolution from '../../assets/when-intelligence-becomes-an-organization/fig-001-ai-evolution.astro';
+import ErdosArchitecture from '../../assets/when-intelligence-becomes-an-organization/fig-002-erdos-architecture.astro';
+import CountingExponents from '../../assets/when-intelligence-becomes-an-organization/fig-003-counting-exponents.astro';
+import InfimumVsMinimum from '../../assets/when-intelligence-becomes-an-organization/fig-004-infimum-vs-minimum.astro';
+import KnowledgeCI from '../../assets/when-intelligence-becomes-an-organization/fig-005-knowledge-ci.astro';
+import PersistentIntelligence from '../../assets/when-intelligence-becomes-an-organization/fig-006-persistent-intelligence.astro';
+
+## 01 — From the virtual intern to the virtual department
+
+Much of the discussion surrounding artificial intelligence focuses on the capabilities of individual models.
+
+How intelligent is the latest model? How much code can it write? What mathematical problems can it solve? How long can it operate autonomously?
+
+But perhaps we are beginning to ask the wrong questions.
+
+What happens when artificial intelligences stop working as individuals and start working as organizations?
+
+In the fifth investor letter of Situational Awareness LP, dated November 24, 2026, one prediction from Leopold Aschenbrenner caught my attention: Highly Persistent Multi-Agent models, or HPMA.
+
+His argument is that we are approaching another fundamental transformation in how artificial intelligence is used.
+
+The first generation was the chatbot. You asked a question, received an answer, and continued working.
+
+The second generation introduced agents. Instead of simply answering questions, models could interact with computers, execute programs, modify repositories and perform increasingly complex tasks.
+
+But the human remained the principal coordinator.
+
+The third generation changes that relationship.
+
+Imagine hundreds of agents working asynchronously for days or weeks, organized into specialized teams, sharing information, delegating responsibilities and coordinating their activities through manager agents.
+
+The human no longer needs to initiate every task. Instead, the human establishes objectives, allocates resources and intervenes when important decisions need to be made.
+
+Aschenbrenner describes an internal experiment at Situational Awareness called GRIMM. According to the letter, hundreds of Claude agents could communicate with one another, share a task board and work with manager agents.
+
+The transition he describes is from the virtual intern to the virtual department.
+
+<AIEvolution />
+
+This is no longer simply a better coding assistant.
+
+It is the beginning of an artificial organization.
+
+## 02 — An experiment in artificial mathematical research
+
+Around the same period, I decided to experiment with something that, until relatively recently, would have sounded like science fiction: building a small organization of artificial intelligences to investigate an unsolved mathematical problem.
+
+I chose [Erdős Problem #406](https://www.erdosproblems.com/406).
+
+The problem asks a remarkably simple question:
+
+**Are there only finitely many powers of two whose ternary representation contains exclusively the digits zero and one?**
+
+The only known examples are the three that [Robert Saye’s computation](https://cs.uwaterloo.ca/journals/JIS/VOL25/Saye/saye3.html) found through exponent $2\cdot 3^{45}$:
+
+- $2^0 = 1$
+- $2^2 = 4 = (11)_3$
+- $2^8 = 256 = (100111)_3$
+
+Despite the simplicity of the question, mathematicians have not established whether these are the only examples, or even whether the set of such powers is finite.
+
+Rather than asking a language model to solve the problem in a single conversation, I wanted to see what would happen if I constructed an organization whose objective was to investigate it persistently.
+
+Eventually, the experiment grew into a system with nine specialized workers and a coordinator.
+
+Different agents investigated different mathematical approaches. Some explored number theory, arithmetic structures and algebraic rigidity. Others developed computational experiments, searched the mathematical literature, formalized results in Lean or independently challenged previously established claims.
+
+The coordinator maintained the research strategy, tracked dependencies, recorded unsuccessful approaches and assigned the next investigations.
+
+Git repositories, research reports and a persistent journal became the shared memory of the organization.
+
+<ErdosArchitecture />
+
+The agents operated through repeated research cycles. After each cycle, their findings could influence the next set of assignments. A promising result could open an entirely new research direction, while a counterexample could terminate an existing one.
+
+My role gradually became less about instructing individual agents and more about supervising the research program itself.
+
+The interesting part was that the state of the research no longer belonged to an individual conversation.
+
+It belonged to the system.
+
+## 03 — Persistence is more than a large context window
+
+A long context window allows a model to access a large amount of information.
+
+Persistence is something different.
+
+A persistent organization must be able to recover its previous work, identify unresolved questions, recognize unsuccessful strategies and continue operating without requiring a human to reconstruct its entire intellectual history.
+
+According to my project records, by December 3 the research journal had grown to almost two megabytes, and the coordinator had recorded 687 observed research reports.
+
+Not all of those reports represented meaningful mathematical progress. Many contained failed approaches, counterexamples, restricted results or verification work.
+
+In fact, one of the greatest challenges was preventing the agents from repeatedly returning to variations of previously unsuccessful ideas.
+
+Intelligence alone does not guarantee efficient research. An organization also needs mechanisms for deciding which problems are worth investigating and when a particular research direction should be abandoned.
+
+But negative results have value.
+
+An unsuccessful approach becomes useful if the organization remembers why it failed and does not repeatedly rediscover the same obstacle.
+
+This is where persistent memory begins to resemble something more interesting than a collection of documents: an institutional memory.
+
+The individual agents can disappear, be restarted or eventually be replaced by more capable models. The organization retains its accumulated knowledge.
+
+Imagine starting a research organization today and replacing its underlying models every few months as more capable models become available.
+
+The organization would not need to restart its investigations. Its new members could inherit the mathematical results, failed hypotheses, experimental infrastructure and research objectives of their predecessors.
+
+Its intellectual development could continue independently of the lifetime of the models that initiated it.
+
+This introduces a form of persistence that is fundamentally different from simply giving a chatbot a larger context window.
+
+## 04 — The problem of artificial confidence
+
+There is, however, a fundamental problem with organizing large numbers of artificial intelligences to conduct research.
+
+They can be wrong.
+
+A single language model can produce an elegant mathematical argument containing a subtle logical error.
+
+Nine agents can produce nine elegant mathematical arguments containing nine subtle logical errors.
+
+Worse, agents can inherit incorrect assumptions from one another, creating the appearance of cumulative progress where none exists.
+
+During the experiment, several promising research directions eventually encountered obstacles that prevented them from establishing the original conjecture.
+
+Some arguments worked only for a restricted class of mathematical objects. Others established necessary conditions that were insufficient to prove the desired result.
+
+Distinguishing genuine mathematical progress from sophisticated reformulations of the original difficulty became one of the principal challenges of the project.
+
+This is particularly important in persistent systems because errors can propagate through their institutional memory.
+
+An incorrect lemma accepted today might become the foundation of dozens of subsequent investigations tomorrow.
+
+**Persistence without verification is not necessarily intelligence.**
+
+**It can simply become persistent error.**
+
+This is why Lean became such an important component of the experiment.
+
+## 05 — Lean and the verification of artificial reasoning
+
+Lean is a proof assistant based on dependent type theory. It allows mathematical statements and their proofs to be expressed in a formal language and checked mechanically.
+
+A language model can propose a mathematical proof. Another model can criticize it. A third model can attempt to repair it.
+
+But none of them should have the final authority to declare a theorem correct.
+
+Within the formalized statement and its axioms, that authority belongs to the proof checker.
+
+The mathematical research system therefore evolved into something resembling a continuous integration pipeline for mathematical knowledge.
+
+A candidate result would be developed by a research agent, examined independently, translated into Lean and subjected to formal verification.
+
+The proof became an artifact that could be version-controlled, compiled, audited and reused.
+
+A failed formalization was not necessarily evidence that a theorem was false. It could also mean that the proof was incomplete or that the necessary mathematical infrastructure was missing.
+
+But a successful formalization, under the appropriate assumptions, provided a fundamentally different level of evidence from a convincing natural-language argument.
+
+The language model could no longer rely exclusively on its ability to persuade another language model.
+
+There was an external verification mechanism.
+
+As a software engineer, I found this particularly fascinating.
+
+We have spent decades developing tools that allow us to build increasingly complex software systems without relying entirely on the ability of individual humans to understand every component.
+
+Version control, automated tests, continuous integration, reproducible builds and code review are mechanisms for managing complexity and establishing trust.
+
+We were now applying similar principles to mathematical research conducted by artificial intelligences.
+
+Of course, formal verification does not eliminate every risk.
+
+An agent can formalize the wrong statement. It can introduce an assumption that makes the theorem trivial. It can prove a supporting lemma and incorrectly describe it as a solution to the original problem.
+
+The correspondence between the intended mathematics and its formal representation still needs to be examined.
+
+Nevertheless, Lean provides something extraordinarily valuable: an objective verification layer outside the language models themselves.
+
+I suspect that such mechanisms will become essential components of future autonomous research organizations.
+
+## 06 — The first paper
+
+The experiment eventually produced a mathematical manuscript:
+
+*A uniform counting estimate for ternary digit omissions along powers of two.*
+
+Instead of proving that the exceptional powers of two are finite, the paper establishes an upper bound on how frequently they can occur.
+
+Let us define
+
+$$
+N(X)=\#\left\{
+\begin{array}{l}
+n\in\mathbb{Z},\;0\leq n<X:\\
+2^n\text{ omits }2\text{ in base }3
+\end{array}
+\right\}.
+$$
+
+The classical bound of Narkiewicz, as reported by [Jeffrey Lagarias](https://arxiv.org/pdf/math/0512006#page=1), is $1.62X^{\log_3 2}$ for the count through exponent $X$. Its exponent is
+
+$$
+\log_3 2 \approx 0.63092975.
+$$
+
+In Theorem 1.3 of his November 26 preprint, [Han Yu](https://arxiv.org/html/2611.35742v1) gives a bound with exponent about $0.60507611$ for the original powers of two in any interval of $X\geq 1$ consecutive positive exponents, with an absolute implied constant.
+
+Our Lean-formalized result gives, for integer $X\geq 2$,
+
+$$
+N(X)\leq 200X^\beta,
+$$
+
+where
+
+$$
+0.57716455<\beta<0.57716456.
+$$
+
+<CountingExponents />
+
+The result also applies beyond ordinary powers of two. Lagarias had already extended the classical exponent to nonzero 3-adic multipliers, with a bound of $2X^{\log_3 2}$ for the count through exponent $X\geq 2$.
+
+For any nonzero 3-adic integer multiplier $u$ and any interval $[a,a+X)$ of nonnegative exponents with integer length $X\geq 2$, define the count using the 3-adic expansion of $u2^n$.
+
+$$
+N_u(a,X)=\#\left\{
+\begin{array}{l}
+n\in\mathbb{Z},\;a\leq n<a+X:\\
+u2^n\text{ has only digits }0\text{ and }1
+\end{array}
+\right\}.
+$$
+
+Then
+
+$$
+\boxed{N_u(a,X)\leq 200X^\beta.}
+$$
+
+The proof involves Fourier estimates, arithmetic properties of ternary digit expansions, inverse-slope structures and bounds on the concentration of exponential sums.
+
+According to my project records, the formal proof package was compiled in Lean and checked in a separate agent audit, including the explicit numerical bounds on the exponent and the specialization to ordinary powers of two.
+
+The independent agent audit examined 56 named formal declarations, with an additional verification of the connection between the general 3-adic theorem and the original integer problem.
+
+The proof package used a pinned version of Lean and Mathlib, with reproducible build instructions and an audit of its underlying axioms.
+
+A separate agent reviewed the manuscript and called for editorial clarifications and qualifications concerning the literature comparison. That review addressed how the prose described the checked statements and their assumptions.
+
+Other researchers have recently been investigating similar counting bounds, including through AI-assisted approaches. Yu also reports obtaining larger improvements using AI-assisted arguments that he leaves outside the preprint. Establishing the precise novelty and relative strength of our result requires further investigation.
+
+The manuscript and proof package remain private, so the project checks reported here are not currently publicly reproducible. The manuscript has not undergone external peer review.
+
+And most importantly, Erdős Problem #406 remains unsolved.
+
+A counting bound with a positive exponent is perfectly compatible with infinitely many increasingly rare exceptions.
+
+The distinction matters.
+
+We did not solve an Erdős problem.
+
+What we did was construct a small artificial research organization that investigated an open mathematical problem, produced partial results, explored unsuccessful approaches, established a formally verified counting theorem and assembled its findings into a mathematical manuscript.
+
+That was the outcome of the experiment.
+
+## 07 — What is the unit of artificial intelligence?
+
+Much of the discussion about AI progress focuses on the intelligence of individual models.
+
+But a human civilization is not simply a collection of independent brains.
+
+Its capabilities emerge from cooperation, institutions, accumulated knowledge, specialization and systems for verifying information.
+
+A modern research laboratory can accomplish things that none of its individual members could accomplish alone.
+
+A single human brain cannot design a modern semiconductor manufacturing process, build a particle accelerator or reproduce the entirety of contemporary mathematics.
+
+These achievements belong to organizations and civilizations.
+
+Artificial intelligence may be beginning to follow a similar trajectory.
+
+Consider three different dimensions of AI scaling.
+
+The first is the intelligence of an individual model.
+
+The second is the number of agents that can work simultaneously.
+
+The third is the duration over which their collective knowledge can accumulate.
+
+The first dimension has received an enormous amount of attention over the past few years.
+
+The second and third may become equally consequential.
+
+A persistent organization can investigate multiple hypotheses simultaneously, accumulate knowledge across sessions, specialize its workers and replace its components with more capable models.
+
+Unlike human institutions, artificial organizations may eventually be able to expand their workforce extremely quickly, subject to the availability of computation, energy and effective coordination mechanisms.
+
+The relationship between the number of agents and the amount of useful work will not necessarily be linear. Communication overhead, duplicated investigations and correlated errors can impose substantial limitations.
+
+My own experiment demonstrated several of these problems.
+
+But if these limitations can be progressively overcome, we may discover that evaluating the intelligence of a single model tells us surprisingly little about the capabilities of an entire artificial organization.
+
+**We are no longer scaling only the capabilities of the individual.**
+
+**We are scaling the organization.**
+
+## 08 — Continuous integration for human knowledge
+
+While I was writing this article, something remarkable happened.
+
+Google DeepMind released [Formal Papers and PaperLib](https://github.com/google-deepmind/formal-papers). Formal Papers is an open collection of AI-generated Lean formalizations of mathematical and computer science papers, distributed across repositories by period. PaperLib is the shared library of definitions and theorems it builds on, including some results recorded as explicit axioms pending formal proofs.
+
+The implications extend beyond simply transcribing existing mathematics into a formal language.
+
+Some formalization notes report possible gaps in informal arguments and give counterexamples and revised formulations.
+
+One example is Aolin Xu and Peng Guan’s *Bayesian Learning for Dynamic Inference*, submitted to arXiv on December 30, 2022.
+
+The [formalization notes](https://github.com/google-deepmind/formal-papers-2023/blob/main/arxiv/2301.00032/README.md) document an issue with assuming that an optimal estimate exists on a noncompact space.
+
+The counterexample is remarkably simple:
+
+$$
+f(x)=\frac{1}{1+e^x}.
+$$
+
+As $x$ approaches infinity, the function approaches zero.
+
+But there is no real number $x$ for which the function equals zero.
+
+The infimum exists.
+
+The minimum does not.
+
+<InfimumVsMinimum />
+
+This distinction, which can easily be overlooked in a natural-language mathematical argument, matters when establishing the existence of an optimal strategy.
+
+The formalization supplies explicit counterexamples and corrected theorems that distinguish between the existence of an infimum and the attainment of a minimum.
+
+The notes also flag a separate discrepancy between a model that lets the conditional distribution of the target given the state vary by round and a loss formulation that uses the same function at every round.
+
+The notes present both discrepancies as repairable under more explicit assumptions or formulations.
+
+And because the formalizations are AI-generated, their correspondence with the original mathematical statements still requires scrutiny.
+
+Almost simultaneously, researchers at ETH Zürich introduced [HumanLean](https://www.sri.inf.ethz.ch/publications/yuhao26humanlean), a study of how formalization can support human proof review. Their tool, Paper Formalizer, checks arguments within a paper while making outside results explicit dependencies. Human reviewers assessed whether the formal statements captured the intended mathematics.
+
+In collaborations with authors of three additional publications, the researchers reported helping to identify and correct incorrect results, ambiguous proof arguments and theorem-statement typos.
+
+The similarities with my own experiment were difficult to ignore.
+
+What I had attempted on a single Erdős problem, with a handful of agents and limited computational resources, was part of a much broader technological transition.
+
+For decades, software engineers have used continuous integration to automatically check the integrity of increasingly complex software systems.
+
+We may now be witnessing the emergence of something analogous for mathematics:
+
+**Continuous integration for human knowledge.**
+
+<KnowledgeCI />
+
+Imagine persistent organizations of artificial intelligences continuously examining the mathematical literature.
+
+Checking centuries-old theorems.
+
+Identifying missing assumptions.
+
+Constructing counterexamples.
+
+Discovering connections between previously disconnected fields.
+
+Proposing new results and adding formally verified proofs to a shared body of knowledge.
+
+Every verified result becomes another foundation upon which subsequent agents can build.
+
+The process could become cumulative, not merely because the models improve, but because the mathematical infrastructure available to them improves.
+
+A future mathematical research organization might inherit not just the discoveries of previous generations of artificial intelligences, but their formally verified representations.
+
+The boundary between mathematical research, mathematical software and mathematical knowledge itself could begin to dissolve.
+
+## 09 — The emergence of persistent artificial intelligence
+
+While the vision of highly persistent multi-agent organizations might still sound futuristic, some of their fundamental components are already becoming commercially available.
+
+On December 2, 2026, [OpenAI announced](https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/) an expansion of dots, its persistent personal agents, to ChatGPT Plus in supported markets, along with expanded availability across plans in the European Economic Area, the UK and Switzerland.
+
+These agents are designed to take on ongoing responsibilities. They have their own cloud computers, can learn from feedback over time and can work with applications you connect.
+
+I have already started experimenting with my own persistent agent, which I named Tachikoma.
+
+The experience introduces a subtle but important change in my relationship with artificial intelligence.
+
+Until recently, interacting with an AI meant initiating a conversation. The intelligence was available when I requested it, and the interaction largely ended when I stopped.
+
+With persistent agents, the conversation is no longer necessarily the boundary of the interaction.
+
+The agent can continue investigating a problem, monitoring developments or working towards an objective between conversations.
+
+**The fundamental unit of interaction is gradually shifting from the prompt to the responsibility.**
+
+<PersistentIntelligence />
+
+This is not yet the fully autonomous organization described by Leopold Aschenbrenner. Persistent agents remain constrained by their reasoning capabilities, computational budgets, available tools and the need for human supervision.
+
+But the architectural components are beginning to converge.
+
+Personal agents provide persistence and coordination. Specialized workers provide parallel exploration. External memory provides institutional continuity. Formal verification provides a mechanism for establishing trust.
+
+My experiment with Erdős #406 was a small attempt to assemble these components into something resembling a research institution.
+
+Google DeepMind's recent release demonstrates what automated mathematical formalization might accomplish at a much larger scale.
+
+What happens when these capabilities converge?
+
+Imagine delegating a scientific question to a persistent research coordinator. The coordinator establishes a research strategy, delegates investigations to specialized agents, evaluates their findings, allocates additional computational resources and maintains a continuously evolving body of knowledge.
+
+Weeks later, the organization is still working on the problem.
+
+Months later, its underlying models might have been replaced by more capable successors.
+
+Years later, the organization could still exist, even though none of its original artificial intelligences remain.
+
+Its identity would reside not in a particular neural network, but in its objectives, accumulated knowledge, organizational structure and history.
+
+Human institutions already possess this property.
+
+Artificial institutions are beginning to acquire it.
+
+Perhaps the most consequential development in artificial intelligence will not be the creation of a single artificial mathematician more capable than any human mathematician.
+
+Perhaps it will be the creation of a persistent mathematical civilization, capable of discovering, verifying and accumulating knowledge at a speed that no human institution could sustain.
+
+Perhaps the next generation of intelligence will not be a model at all.
+
+It will be an institution.
+
+And perhaps its first components are already being built.
+
+---
+
+<h2 id="references">References</h2>
+
+1. Leopold Aschenbrenner, *Situational Awareness LP — Letter 5*, November 24, 2026. HPMA and GRIMM discussion. [Investor letter](https://gwern.net/doc/ai/scaling/economics/2026-11-24-leopoldaschenbrenner-situationalawareness-lpletter-5-q32026.pdf#page=34).
+
+2. Thomas F. Bloom, [Erdős Problem #406](https://www.erdosproblems.com/406).
+
+3. W. Narkiewicz, *A note on a paper of H. Gupta concerning powers of two and three*, 1980, pp. 173–174. Counting bound as reported in Lagarias’s introduction.
+
+4. Jeffrey C. Lagarias, *Ternary Expansions of Powers of 2*, 2009. [arXiv:math/0512006](https://arxiv.org/abs/math/0512006). See the introduction and Theorem 1.4.
+
+5. Han Yu, *Ternary expansions of 2ⁿ*, November 26, 2026. [arXiv:2611.35742v1](https://arxiv.org/abs/2611.35742v1), Theorem 1.3.
+
+6. *A uniform counting estimate for ternary digit omissions along powers of two*, private research manuscript, December 2026. Not yet externally peer-reviewed.
+
+7. [Lean theorem prover](https://lean-lang.org/).
+
+8. Google DeepMind, [Formal Papers & PaperLib](https://github.com/google-deepmind/formal-papers), December 2026.
+
+9. Aolin Xu and Peng Guan, *Bayesian Learning for Dynamic Inference*, submitted December 30, 2022. [arXiv:2301.00032](https://arxiv.org/abs/2301.00032).
+
+10. Google DeepMind, [Lean formalization and documented counterexamples for Bayesian Learning for Dynamic Inference](https://github.com/google-deepmind/formal-papers-2023/blob/main/arxiv/2301.00032/README.md).
+
+11. Yuhao Mao, Chenhao Sun, Yani Zhang and Martin Vechev, [HumanLean: Faithful Lean Formalization for Human Proof Review](https://www.sri.inf.ethz.ch/publications/yuhao26humanlean), ETH Zürich, 2026.
+
+12. OpenAI, [Introducing dots](https://openai.com/index/introducing-dots/), September 29, 2026, and [Bringing dots to more people in ChatGPT](https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/), December 2, 2026.
+
+13. Robert I. Saye, [On Two Conjectures Concerning the Ternary Digits of Powers of Two](https://cs.uwaterloo.ca/journals/JIS/VOL25/Saye/saye3.html), 2022.

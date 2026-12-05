@@ -1,0 +1,76 @@
+---
+import FigureFrame from './FigureFrame.astro';
+
+const stages = [
+  {
+    y: 21,
+    title: 'Hypothesis generation',
+    subtitle: ['Persistent research agents'],
+    lines: ['Propose statements, approaches', 'and candidate proofs.'],
+  },
+  {
+    y: 142,
+    title: 'Adversarial review',
+    subtitle: ['Independent reasoning and', 'counterexamples'],
+    lines: ['Challenge assumptions, examine', 'gaps and reject weak claims.'],
+  },
+  {
+    y: 274,
+    title: 'Formal verification',
+    subtitle: ['Lean kernel and dependency audit'],
+    lines: ['Check the proof against its', 'formal statement and axioms.'],
+  },
+  {
+    y: 447,
+    title: 'Verified knowledge',
+    subtitle: ['Reusable mathematical library'],
+    lines: ['Store the theorem, formal', 'proof, assumptions and', 'provenance.'],
+    accepted: true,
+  },
+  {
+    y: 568,
+    title: 'New investigations',
+    subtitle: ['Accumulation across cycles'],
+    lines: ['Build new research on', 'existing verified results.'],
+  },
+];
+const downwardLinks = [[126, 142], [258, 274], [379, 395], [431, 447], [552, 568]];
+const caption = 'Continuous integration for mathematical knowledge. Failed arguments return to investigation, while verified results become reusable foundations for subsequent discoveries. Formal correctness and semantic faithfulness are separate verification obligations.';
+---
+<FigureFrame number="005" caption={caption}>
+  <svg width="360" height="694" viewBox="0 0 360 694" role="img"
+    aria-labelledby="knowledge-ci-title" aria-describedby="knowledge-ci-desc">
+    <title id="knowledge-ci-title">Continuous integration for mathematical knowledge</title>
+    <desc id="knowledge-ci-desc">Persistent agents generate hypotheses. Adversarial reviewers test assumptions and seek counterexamples. Lean checks the formal proof against its statement and axioms. Failures return to hypothesis generation. After a statement and assumption audit, the verified knowledge is stored with its proof and provenance. New investigations reuse it and start the cycle again.</desc>
+    <rect class="figure-panel" x=".5" y=".5" width="359" height="693" rx="3" />
+    <g fill="none">
+      <path d="M44 310H27V62h17" stroke="var(--figure-amber)" stroke-dasharray="4 4" />
+      <path d="m38 58 6 4-6 4" stroke="var(--figure-amber)" />
+      <path d="M316 620h17V62h-17" stroke="var(--accent)" stroke-dasharray="4 4" />
+      <path d="m322 58-6 4 6 4" stroke="var(--accent)" />
+      {downwardLinks.map(([from, to]) => <path d={`M180 ${from}V${to - 1}m-4-5 4 5 4-5`}
+        stroke="var(--figure-wire)" stroke-width="1.4" />)}
+    </g>
+    <text x="19" y="260" transform="rotate(-90 19 260)" class="figure-warning" font-size="12.5">FAILED VERIFICATION</text>
+    <text x="342" y="210" transform="rotate(90 342 210)" class="figure-accent" font-size="12.5">REUSE VERIFIED KNOWLEDGE</text>
+    {stages.map(({ y, title, subtitle, lines, accepted }) => (
+      <g>
+        <rect x="44" y={y} width="272" height={subtitle.length === 1 ? 105 : 116} rx="2" fill={accepted ? 'var(--panel)' : 'var(--code-bg)'}
+          stroke={accepted ? 'var(--accent)' : 'var(--figure-wire)'} stroke-width={accepted ? 1.5 : 1} />
+        <text x="58" y={y + 22} class="figure-accent" font-size="16">{title}</text>
+        <text x="58" y={y + 43} class="figure-muted" font-size="13">
+          {subtitle.map((line, index) => <tspan x="58" dy={index === 0 ? 0 : 15}>{line}</tspan>)}
+        </text>
+        <text x="58" y={y + 61 + (subtitle.length - 1) * 15} font-size="13.5">
+          {lines.map((line, index) => <tspan x="58" dy={index === 0 ? 0 : 14}>{line}</tspan>)}
+        </text>
+      </g>
+    ))}
+    <rect x="44" y="395" width="272" height="36" rx="2" fill="var(--panel)" stroke="var(--figure-wire)" stroke-dasharray="3 2" />
+    <text x="180" y="418" text-anchor="middle" class="figure-accent" font-size="13">STATEMENT AND ASSUMPTION AUDIT</text>
+  </svg>
+</FigureFrame>
+
+<style>
+  svg { max-width: 32rem; }
+</style>
