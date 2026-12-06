@@ -1,0 +1,57 @@
+---
+import Illustration from '../generations-of-intelligence/Illustration.astro';
+---
+
+<Illustration
+  id="log003-fig03"
+  title="The announced transition"
+  description="The NSA issued an advisory on December 2, 2026; OpenAI and Anthropic issued their joint statement on December 5. The shaded first half of 2027 is the labs’ migration target for their own systems, with critical systems transitioning earlier. Separate dashed tracks show that external rediscovery and practical exploitation both have unknown timing. The schedule is not an attack deadline."
+  caption="FIG_03 — OpenAI and Anthropic have announced an accelerated migration schedule. The timing of independent rediscovery and practical exploitation remains unknown."
+  height={380}
+>
+  <text x="20" y="32" font-weight="500">The announced transition</text>
+  <rect x="238" y="57" width="110" height="176" rx="3" fill="var(--accent)" fill-opacity=".08" stroke="var(--accent)" stroke-opacity=".45"/>
+  <path d="M18 104H348" stroke="var(--muted)"/>
+  <path d="M238 104H348" stroke="var(--accent)" stroke-width="2"/>
+  <circle cx="62" cy="104" r="3.5" fill="var(--color-text)"/>
+  <circle cx="176" cy="104" r="6" fill="var(--accent)"/>
+  <path d="M119 118V198 M230 118V198 M16 242H344 M16 340H344" stroke="var(--border)" opacity=".75"/>
+
+  <g font-size="13" text-anchor="middle">
+    <text x="62" y="84">DEC 2, 2026</text>
+    <text x="62" y="138">NSA ADVISORY</text>
+    <text x="62" y="170" fill="var(--muted)">
+      <tspan x="62">Accelerated</tspan>
+      <tspan x="62" dy="18">PQC transition</tspan>
+    </text>
+    <text x="176" y="84" fill="var(--accent)">DEC 5, 2026</text>
+    <text x="176" y="133" fill="var(--accent)">
+      <tspan x="176">JOINT</tspan>
+      <tspan x="176" dy="17">STATEMENT</tspan>
+    </text>
+    <text x="176" y="175" fill="var(--muted)">
+      <tspan x="176">OpenAI /</tspan>
+      <tspan x="176" dy="18">Anthropic</tspan>
+    </text>
+    <text x="293" y="84" font-size="15" fill="var(--accent)">H1 2027</text>
+    <text x="293" y="128">
+      <tspan x="293">Announced</tspan>
+      <tspan x="293" dy="17">migration</tspan>
+      <tspan x="293" dy="17">target</tspan>
+    </text>
+    <text x="293" y="185" fill="var(--muted)">
+      <tspan x="293">Own systems</tspan>
+      <tspan x="293" dy="17">Critical</tspan>
+      <tspan x="293" dy="17">systems first</tspan>
+    </text>
+  </g>
+
+  <g font-size="13" fill="var(--transition)">
+    <text x="18" y="263">EXTERNAL REDISCOVERY: UNKNOWN</text>
+    <path d="M18 280H320 M18 324H320" stroke="var(--transition)" stroke-width="1.5" stroke-dasharray="5 5"/>
+    <text x="18" y="307">PRACTICAL EXPLOITATION: UNKNOWN</text>
+    <text x="336" y="285" font-size="16">?</text>
+    <text x="336" y="329" font-size="16">?</text>
+  </g>
+  <text x="180" y="362" text-anchor="middle" font-size="13" fill="var(--muted)">SCHEMATIC TIMELINE / NOT TO SCALE</text>
+</Illustration>

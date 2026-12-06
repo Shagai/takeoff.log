@@ -1,0 +1,41 @@
+---
+import Illustration from '../generations-of-intelligence/Illustration.astro';
+---
+
+<Illustration
+  id="log003-fig01"
+  title="The accessibility of discovery"
+  description="Over time two distinct research trajectories, labeled Lab A and Lab B, cross the same conceptual discovery threshold. An uncertain third trajectory, Lab C, approaches it without a known crossing. The trajectories do not identify specific labs, rank their capabilities, or imply identical findings."
+  caption="FIG_01 — Independent discoveries may indicate that a scientific frontier is becoming accessible to multiple research organizations. Conceptual illustration."
+  height={298}
+>
+  <text x="20" y="32" font-weight="500">The accessibility of discovery</text>
+  <path d="M40 64H338 M40 104H338 M40 184H338 M40 224H338 M86 57V254 M137 57V254 M188 57V254 M239 57V254 M290 57V254"
+    stroke="var(--border)" opacity=".66" fill="none"/>
+  <path d="M40 57V254H338" stroke="var(--muted)" fill="none"/>
+  <path d="M40 144H338" stroke="var(--muted)" stroke-dasharray="5 5"/>
+  <g fill="var(--muted)" font-size="13">
+    <text x="48" y="132">DISCOVERY THRESHOLD</text>
+    <text transform="translate(23 237) rotate(-90)">RESEARCH CAPABILITY</text>
+    <text x="338" y="277" text-anchor="end">TIME</text>
+  </g>
+
+  <defs>
+    <linearGradient id="log003-fig01-uncertainty">
+      <stop offset="52%" stop-color="var(--transition)"/>
+      <stop offset="100%" stop-color="var(--transition)" stop-opacity=".2"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke-width="2.5" stroke-linecap="round">
+    <path d="M42 223C125 217 157 185 184 144S213 80 253 59" stroke="var(--accent)"/>
+    <path d="M42 237C126 238 220 211 247 144C270 87 297 80 337 69" stroke="#9bc4ce"/>
+    <path d="M42 247C143 250 229 242 270 218S313 177 336 164" stroke="url(#log003-fig01-uncertainty)" stroke-dasharray="5 6"/>
+  </g>
+  <g font-size="14">
+    <circle cx="184" cy="144" r="4.5" fill="var(--accent)"/>
+    <text x="178" y="168" text-anchor="end" fill="var(--accent)">LAB A</text>
+    <circle cx="247" cy="144" r="4.5" fill="#9bc4ce"/>
+    <text x="257" y="162" fill="#9bc4ce">LAB B</text>
+    <text x="337" y="217" text-anchor="end" fill="var(--transition)">LAB C?</text>
+  </g>
+</Illustration>

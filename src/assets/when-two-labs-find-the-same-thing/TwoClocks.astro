@@ -1,0 +1,35 @@
+---
+import Illustration from '../generations-of-intelligence/Illustration.astro';
+---
+
+<Illustration
+  id="log003-fig02"
+  title="The two clocks"
+  description="Two separate timelines start at the same initial mathematical discovery. One asks when independent rediscovery might occur; the other asks when a practical attack might become possible. Both intervals are unknown, with no duration or ordering implied."
+  caption="FIG_02 — The time required to independently reproduce a mathematical discovery and the time required to develop a practical attack are fundamentally different quantities."
+  height={307}
+>
+  <text x="20" y="32" font-weight="500">The two clocks</text>
+  <path d="M34 80V218" stroke="var(--muted)" stroke-dasharray="2 4"/>
+  <path d="M34 150H332 M34 239H332" stroke="var(--border)" opacity=".72"/>
+  <text x="28" y="68" fill="var(--muted)" font-size="14">INITIAL DISCOVERY</text>
+
+  <g fill="var(--accent)">
+    <text x="55" y="103" font-size="15">CLOCK 01 / REDISCOVERY</text>
+    <path d="M34 123H152" stroke="var(--accent)" stroke-width="2.5"/>
+    <path d="M152 123H329" stroke="var(--accent)" stroke-width="2.5" stroke-dasharray="8 5 5 6 3 7" opacity=".74"/>
+    <circle cx="34" cy="123" r="5"/>
+    <text x="329" y="143" font-size="13" text-anchor="end">INDEPENDENT REDISCOVERY?</text>
+  </g>
+  <g fill="var(--transition)">
+    <text x="55" y="192" font-size="15">CLOCK 02 / EXPLOITATION</text>
+    <path d="M34 212H152" stroke="var(--transition)" stroke-width="2.5"/>
+    <path d="M152 212H329" stroke="var(--transition)" stroke-width="2.5" stroke-dasharray="8 5 5 6 3 7" opacity=".74"/>
+    <circle cx="34" cy="212" r="5"/>
+    <text x="329" y="232" font-size="13" text-anchor="end">PRACTICAL ATTACK?</text>
+  </g>
+  <text x="180" y="268" font-size="13" fill="var(--muted)" text-anchor="middle">
+    <tspan x="180">TWO DIFFERENT QUESTIONS.</tspan>
+    <tspan x="180" dy="18">TWO UNKNOWN INTERVALS.</tspan>
+  </text>
+</Illustration>

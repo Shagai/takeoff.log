@@ -1,0 +1,37 @@
+---
+import Illustration from '../generations-of-intelligence/Illustration.astro';
+---
+
+<Illustration
+  id="log003-fig04"
+  title="The adaptation gap"
+  description="In this conceptual graph of relative progress over time, two curves begin near the same origin. AI-assisted discovery accelerates while infrastructure adaptation rises more slowly and steadily. A shaded region and a double-headed arrow mark the growing gap, not a quantitative forecast."
+  caption="FIG_04 — A hypothetical divergence between accelerating intellectual capabilities and infrastructure modernization. Civilization's ability to discover new technologies may eventually exceed its ability to adapt to them."
+  height={296}
+>
+  <text x="20" y="32" font-weight="500">The adaptation gap</text>
+  <path d="M40 81H339 M40 117H339 M40 154H339 M40 191H339 M40 228H339 M85 64V254 M136 64V254 M187 64V254 M238 64V254 M289 64V254"
+    stroke="var(--border)" opacity=".66" fill="none"/>
+  <path d="M40 64V254H339" stroke="var(--muted)" fill="none"/>
+  <g fill="var(--muted)" font-size="13">
+    <text transform="translate(23 235) rotate(-90)">RELATIVE PROGRESS</text>
+    <text x="339" y="278" text-anchor="end">TIME</text>
+  </g>
+
+  <path d="M43 244C127 241 187 220 244 120C268 79 298 72 320 69L320 191C236 212 150 231 43 244Z"
+    fill="var(--transition)" opacity=".15"/>
+  <g fill="none" stroke-width="2.5" stroke-linecap="round">
+    <path d="M43 244C127 241 187 220 244 120C268 79 298 72 320 69" stroke="var(--accent)"/>
+    <path d="M43 244C150 231 236 212 320 191" stroke="#9bc4ce"/>
+  </g>
+  <g font-size="13" text-anchor="end">
+    <text x="339" y="59" fill="var(--accent)">AI-ASSISTED DISCOVERY</text>
+    <text x="339" y="225" fill="#9bc4ce">INFRASTRUCTURE ADAPTATION</text>
+  </g>
+  <path d="M253 106V206 M248 112L253 106L258 112 M248 200L253 206L258 200"
+    stroke="var(--transition)" stroke-width="1.5" fill="none"/>
+  <text x="263" y="149" font-size="13" fill="var(--transition)">
+    <tspan x="263">ADAPTATION</tspan>
+    <tspan x="263" dy="17">GAP</tspan>
+  </text>
+</Illustration>
