@@ -1,0 +1,33 @@
+---
+import './figures.css';
+
+interface Props {
+  html: string;
+}
+
+const { html } = Astro.props;
+---
+
+<div class="log004-figures" set:html={html} />
+
+<script>
+  import './figures.js';
+</script>
+
+<style>
+  .log004-figures {
+    font-size: 1rem;
+  }
+
+  /* Keep article heading and caption styles from changing the supplied figure layout. */
+  .log004-figures :global(.figure-heading h2) {
+    padding-top: 0;
+    border-top: 0;
+    letter-spacing: normal;
+  }
+
+  .log004-figures :global(figcaption) {
+    font-family: inherit;
+    margin-bottom: 0;
+  }
+</style>
